@@ -1,686 +1,4 @@
 run_at,run_id,plugin_version,mc_version,category,key,verdict,detail
-2026-11-19T11:51:14.291004058Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
-2026-11-19T11:51:14.291237893Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
-2026-11-19T11:51:14.291255422Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
-2026-11-19T11:51:14.291268505Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
-2026-11-19T11:51:14.291279660Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
-2026-11-19T11:51:14.291292487Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
-2026-11-19T11:51:14.291303889Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291313012Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
-2026-11-19T11:51:14.291321766Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
-2026-11-19T11:51:14.291330841Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
-2026-11-19T11:51:14.291340281Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
-2026-11-19T11:51:14.291350118Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
-2026-11-19T11:51:14.291359135Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291367570Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291383625Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291394294Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291403378Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [11:46:53 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [11:46:53 INFO]: DiscordLogger configuration reloaded (6 ms). [11:46:56 …"
-2026-11-19T11:51:14.291414669Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291424557Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291435618Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291445807Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
-2026-11-19T11:51:14.291454604Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
-2026-11-19T11:51:14.291464025Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
-2026-11-19T11:51:14.291472265Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.log_recipe_advancements,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291479947Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291486263Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [11:49:10 INFO]: [DiscordLoggerDriver] DRIVER-OK advancement [11:49:10 INFO]: [DiscordLogger] Log filters active: 4 rule(s). [11:49:10 I…"
-2026-11-19T11:51:14.291495040Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291501941Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291508851Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:14.291515394Z,44517352864,2.6.0,1.16.5,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
-2026-11-19T11:56:45.896620954Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.player-join,PASS,no wording to compare
-2026-11-19T11:56:45.896678329Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
-2026-11-19T11:56:45.896691551Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
-2026-11-19T11:56:45.896724960Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.player-command,PASS,no wording to compare
-2026-11-19T11:56:45.896735706Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.server-command,PASS,no wording to compare
-2026-11-19T11:56:45.896744647Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
-2026-11-19T11:56:45.896753998Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
-2026-11-19T11:56:45.896762804Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.description,PASS,no wording to compare
-2026-11-19T11:56:45.896771887Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
-2026-11-19T11:56:45.896781189Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
-2026-11-19T11:56:45.896789979Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
-2026-11-19T11:56:45.896801490Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
-2026-11-19T11:56:45.896811451Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
-2026-11-19T11:56:45.896820330Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.shot-by,PASS,no wording to compare
-2026-11-19T11:56:45.896829531Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.shot,PASS,no wording to compare
-2026-11-19T11:56:45.896838431Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
-2026-11-19T11:56:45.896855996Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
-2026-11-19T11:56:45.896865785Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
-2026-11-19T11:56:45.896874919Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
-2026-11-19T11:56:45.896884071Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
-2026-11-19T11:56:45.896896657Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
-2026-11-19T11:56:45.896907074Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
-2026-11-19T11:56:45.896916378Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
-2026-11-19T11:56:45.896925892Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
-2026-11-19T11:56:45.896935517Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
-2026-11-19T11:56:45.896945601Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
-2026-11-19T11:56:45.896955134Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
-2026-11-19T11:56:45.896964796Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
-2026-11-19T11:56:45.896974467Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
-2026-11-19T11:56:45.896985276Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
-2026-11-19T11:56:45.896995443Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.freeze,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:56:45.897005540Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
-2026-11-19T11:56:45.897014609Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.hot-floor,PASS,no wording to compare
-2026-11-19T11:56:45.897023278Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.cramming,PASS,no wording to compare
-2026-11-19T11:56:45.897036449Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.dragon-breath,PASS,no wording to compare
-2026-11-19T11:56:45.897045758Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
-2026-11-19T11:56:45.897054655Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.kill,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:56:45.897063524Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
-2026-11-19T11:56:45.897072899Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.world-border,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:56:45.897081585Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.sonic-boom,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:56:45.897094766Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.campfire,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:56:45.897102896Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
-2026-11-19T11:56:45.897110589Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.fly-into-wall,PASS,no wording to compare
-2026-11-19T11:56:45.897117997Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.dryout,PASS,no wording to compare
-2026-11-19T11:56:45.897125387Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
-2026-11-19T11:56:45.897132756Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
-2026-11-19T11:56:45.897143694Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PASS,no wording to compare
-2026-11-19T11:56:45.897152213Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
-2026-11-19T11:56:45.897161664Z,44517352864,2.6.0,1.16.5,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
-2026-11-19T11:58:07.540014994Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
-2026-11-19T11:58:07.540074580Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
-2026-11-19T11:58:07.540083874Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
-2026-11-19T11:58:07.540090989Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.start.color,PASS,no wording to compare
-2026-11-19T11:58:07.540103602Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
-2026-11-19T11:58:07.540118448Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
-2026-11-19T11:58:07.540123512Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
-2026-11-19T11:58:07.540128867Z,44517352864,2.6.0,1.16.5,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
-2026-11-19T11:59:40.398632507Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
-2026-11-19T11:59:40.398683356Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
-2026-11-19T11:59:40.398692765Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
-2026-11-19T11:59:40.398700250Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
-2026-11-19T11:59:40.398732127Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
-2026-11-19T11:59:40.398749224Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
-2026-11-19T11:59:40.398755390Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
-2026-11-19T11:59:40.398764339Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
-2026-11-19T11:59:40.398771028Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [11:58:53 INFO]: [DiscordLogger] `[11:58:53, 19:11:2026]` - **Player Quit**: Player1 left the server [11:58:53 INFO]: DRIVER-OK quit [11:58:53 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [11:58:55 I…"
-2026-11-19T11:59:40.398780514Z,44517352864,2.6.0,1.16.5,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
-2026-11-19T12:03:18.459792002Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [12:00:31 INFO]: [DiscordLogger] [[12:00:31, 19:11:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\* [12:00:31 INFO]: [DiscordLogger] Log filters active: 16 rul…"
-2026-11-19T12:03:18.459843995Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.quit.color,PASS,no wording to compare
-2026-11-19T12:03:18.459856008Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.chat.color,PASS,no wording to compare
-2026-11-19T12:03:18.459863117Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.gamemode.color,PASS,no wording to compare
-2026-11-19T12:03:18.459869325Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.teleport.color,PASS,no wording to compare
-2026-11-19T12:03:18.459874917Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.death.color,PASS,no wording to compare
-2026-11-19T12:03:18.459881482Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.advancement.color,PASS,no wording to compare
-2026-11-19T12:03:18.459886622Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
-2026-11-19T12:03:18.459892163Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
-2026-11-19T12:03:18.459897165Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
-2026-11-19T12:03:18.459901982Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
-2026-11-19T12:03:18.459906945Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
-2026-11-19T12:03:18.459912013Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
-2026-11-19T12:03:18.459916566Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
-2026-11-19T12:03:18.459921206Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.join.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459925849Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.quit.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459930652Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.chat.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459939495Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459944169Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459949950Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.death.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459955432Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
-2026-11-19T12:03:18.459960213Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
-2026-11-19T12:03:18.459965228Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
-2026-11-19T12:03:18.459970807Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
-2026-11-19T12:03:18.459975959Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
-2026-11-19T12:03:18.459990749Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
-2026-11-19T12:03:18.459998962Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
-2026-11-19T12:03:18.460005681Z,44517352864,2.6.0,1.16.5,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
-2026-11-19T12:04:10.868817375Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T12:04:10.868924941Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T12:04:10.868936796Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T12:04:10.868956862Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T12:04:10.868964150Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T12:04:10.868970628Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T12:04:10.868975773Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T12:04:10.868980633Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T12:04:10.868985191Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T12:04:10.868989880Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T12:04:10.868994386Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T12:04:10.868998885Z,44517352864,2.6.0,1.16.5,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
-2026-11-19T12:13:38.976225198Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
-2026-11-19T12:13:38.976277137Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
-2026-11-19T12:13:38.976286088Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
-2026-11-19T12:13:38.976292771Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
-2026-11-19T12:13:38.976298234Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
-2026-11-19T12:13:38.976303056Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
-2026-11-19T12:13:38.976307103Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
-2026-11-19T12:13:38.976311156Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
-2026-11-19T12:13:38.976315109Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976319421Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976323602Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976327409Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976331165Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976334726Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976338327Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976341791Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
-2026-11-19T12:13:38.976345443Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976348950Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976353064Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976356833Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976360578Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976364219Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976367903Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976371633Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
-2026-11-19T12:13:38.976375693Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:13:38.976379956Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:13:38.976383882Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:13:38.976387507Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976391971Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976396360Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976401082Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976406455Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976412096Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976426235Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
-2026-11-19T12:13:38.976432331Z,44517352864,2.6.0,1.16.5,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
-2026-11-19T11:51:01.476626661Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
-2026-11-19T11:51:01.476794928Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
-2026-11-19T11:51:01.476807680Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
-2026-11-19T11:51:01.476817588Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
-2026-11-19T11:51:01.476826367Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
-2026-11-19T11:51:01.476835056Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
-2026-11-19T11:51:01.476842508Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476849658Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
-2026-11-19T11:51:01.476856612Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
-2026-11-19T11:51:01.476864819Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
-2026-11-19T11:51:01.476871745Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
-2026-11-19T11:51:01.476880700Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
-2026-11-19T11:51:01.476887755Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476894513Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476901311Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476907998Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476937344Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [11:46:59 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [11:46:59 INFO]: DiscordLogger configuration reloaded (7 ms). [11:47:02 …"
-2026-11-19T11:51:01.476950530Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476957894Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476964799Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.476975920Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
-2026-11-19T11:51:01.476982860Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
-2026-11-19T11:51:01.477038585Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
-2026-11-19T11:51:01.477047046Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.477054048Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [11:49:07 INFO]: [DiscordLogger] [[11:49:07, 19:11:2026]] Player Join: Player1 joined the server [11:49:07 INFO]: DRIVER-OK fake reset […"
-2026-11-19T11:51:01.477066183Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.477072580Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.477081009Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
-2026-11-19T11:51:01.477087001Z,44517352864,2.6.0,1.8,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
-2026-11-19T11:58:47.066297618Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.player-join,PASS,no wording to compare
-2026-11-19T11:58:47.066354308Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
-2026-11-19T11:58:47.066367814Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
-2026-11-19T11:58:47.066379581Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.player-command,PASS,no wording to compare
-2026-11-19T11:58:47.066392767Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.server-command,PASS,no wording to compare
-2026-11-19T11:58:47.066410319Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
-2026-11-19T11:58:47.066421398Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
-2026-11-19T11:58:47.066431604Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.description,PASS,no wording to compare
-2026-11-19T11:58:47.066440502Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
-2026-11-19T11:58:47.066449712Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
-2026-11-19T11:58:47.066458019Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
-2026-11-19T11:58:47.066467101Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
-2026-11-19T11:58:47.066477335Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
-2026-11-19T11:58:47.066485778Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
-2026-11-19T11:58:47.066493696Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
-2026-11-19T11:58:47.066502298Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
-2026-11-19T11:58:47.066510949Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
-2026-11-19T11:58:47.066521961Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
-2026-11-19T11:58:47.066529959Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
-2026-11-19T11:58:47.066609240Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
-2026-11-19T11:58:47.066622643Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
-2026-11-19T11:58:47.066634151Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
-2026-11-19T11:58:47.066645190Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
-2026-11-19T11:58:47.066654947Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
-2026-11-19T11:58:47.066665415Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
-2026-11-19T11:58:47.066674088Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
-2026-11-19T11:58:47.066682408Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
-2026-11-19T11:58:47.066690402Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
-2026-11-19T11:58:47.066699520Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.freeze,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066708947Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
-2026-11-19T11:58:47.066717349Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.hot-floor,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066725462Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.cramming,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066733004Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.dragon-breath,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066745964Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
-2026-11-19T11:58:47.066754326Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.kill,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066767466Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
-2026-11-19T11:58:47.066776483Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.world-border,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066784814Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.sonic-boom,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066793537Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.campfire,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066800581Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
-2026-11-19T11:58:47.066808653Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.fly-into-wall,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066816847Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.dryout,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066825623Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
-2026-11-19T11:58:47.066834083Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
-2026-11-19T11:58:47.066843192Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T11:58:47.066854124Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
-2026-11-19T11:58:47.066862420Z,44517352864,2.6.0,1.8,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
-2026-11-19T11:59:49.092715790Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
-2026-11-19T11:59:49.092767540Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
-2026-11-19T11:59:49.092777009Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
-2026-11-19T11:59:49.092784298Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.start.color,PASS,no wording to compare
-2026-11-19T11:59:49.092790068Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
-2026-11-19T11:59:49.092795384Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
-2026-11-19T11:59:49.092800448Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
-2026-11-19T11:59:49.092815462Z,44517352864,2.6.0,1.8,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
-2026-11-19T12:01:14.816851335Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
-2026-11-19T12:01:14.816908254Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
-2026-11-19T12:01:14.816934670Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
-2026-11-19T12:01:14.816946063Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
-2026-11-19T12:01:14.816955269Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
-2026-11-19T12:01:14.816963807Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
-2026-11-19T12:01:14.816971662Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
-2026-11-19T12:01:14.816978725Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
-2026-11-19T12:01:14.816986885Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [12:00:28 INFO]: [DiscordLogger] `[12:00:28, 19:11:2026]` - **Player Quit**: Player1 left the server [12:00:28 INFO]: DRIVER-OK quit [12:00:28 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [12:00:30 I…"
-2026-11-19T12:01:14.816996505Z,44517352864,2.6.0,1.8,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
-2026-11-19T12:04:35.988723499Z,44517352864,2.6.0,1.8,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [12:01:50 INFO]: Done (1.677s)! For help, type 'help' or '?' [12:01:50 INFO]: [DiscordLogger] [[12:01:50, 19:11:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\…"
-2026-11-19T12:04:35.988777066Z,44517352864,2.6.0,1.8,log.player.*,log.player.quit.color,PASS,no wording to compare
-2026-11-19T12:04:35.988792256Z,44517352864,2.6.0,1.8,log.player.*,log.player.chat.color,PASS,no wording to compare
-2026-11-19T12:04:35.988801367Z,44517352864,2.6.0,1.8,log.player.*,log.player.gamemode.color,PASS,no wording to compare
-2026-11-19T12:04:35.988809746Z,44517352864,2.6.0,1.8,log.player.*,log.player.teleport.color,PASS,no wording to compare
-2026-11-19T12:04:35.988817563Z,44517352864,2.6.0,1.8,log.player.*,log.player.death.color,PASS,no wording to compare
-2026-11-19T12:04:35.988824823Z,44517352864,2.6.0,1.8,log.player.*,log.player.advancement.color,PASS,no wording to compare
-2026-11-19T12:04:35.988831763Z,44517352864,2.6.0,1.8,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
-2026-11-19T12:04:35.988838835Z,44517352864,2.6.0,1.8,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
-2026-11-19T12:04:35.988847482Z,44517352864,2.6.0,1.8,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
-2026-11-19T12:04:35.988853832Z,44517352864,2.6.0,1.8,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
-2026-11-19T12:04:35.988859846Z,44517352864,2.6.0,1.8,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
-2026-11-19T12:04:35.988865652Z,44517352864,2.6.0,1.8,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
-2026-11-19T12:04:35.988871022Z,44517352864,2.6.0,1.8,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
-2026-11-19T12:04:35.988876413Z,44517352864,2.6.0,1.8,log.player.*,log.player.join.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988881821Z,44517352864,2.6.0,1.8,log.player.*,log.player.quit.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988887510Z,44517352864,2.6.0,1.8,log.player.*,log.player.chat.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988893293Z,44517352864,2.6.0,1.8,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988898992Z,44517352864,2.6.0,1.8,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988904911Z,44517352864,2.6.0,1.8,log.player.*,log.player.death.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988912292Z,44517352864,2.6.0,1.8,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
-2026-11-19T12:04:35.988929584Z,44517352864,2.6.0,1.8,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
-2026-11-19T12:04:35.988937824Z,44517352864,2.6.0,1.8,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
-2026-11-19T12:04:35.988945080Z,44517352864,2.6.0,1.8,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
-2026-11-19T12:04:35.988951762Z,44517352864,2.6.0,1.8,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
-2026-11-19T12:04:35.988967148Z,44517352864,2.6.0,1.8,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
-2026-11-19T12:04:35.988974410Z,44517352864,2.6.0,1.8,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
-2026-11-19T12:04:35.988981513Z,44517352864,2.6.0,1.8,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
-2026-11-19T12:05:19.100361312Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T12:05:19.100425005Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T12:05:19.100434550Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T12:05:19.100441803Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T12:05:19.100487331Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T12:05:19.100494608Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T12:05:19.100509425Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T12:05:19.100514977Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T12:05:19.100519589Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T12:05:19.100524055Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T12:05:19.100528232Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T12:05:19.100532506Z,44517352864,2.6.0,1.8,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
-2026-11-19T12:09:48.055087635Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
-2026-11-19T12:09:48.055143678Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
-2026-11-19T12:09:48.055154046Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
-2026-11-19T12:09:48.055162369Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
-2026-11-19T12:09:48.055170752Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
-2026-11-19T12:09:48.055177385Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
-2026-11-19T12:09:48.055183160Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
-2026-11-19T12:09:48.055188581Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
-2026-11-19T12:09:48.055194095Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055199581Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055205161Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055210307Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055215185Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055219799Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055225415Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055233692Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
-2026-11-19T12:09:48.055239523Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055244781Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055250097Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055255803Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055261329Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055266419Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055271553Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055276894Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
-2026-11-19T12:09:48.055283178Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:09:48.055289761Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:09:48.055295851Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:09:48.055300753Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055305822Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055310729Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055315446Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055320365Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055326084Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055331470Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
-2026-11-19T12:09:48.055338509Z,44517352864,2.6.0,1.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
-2026-11-19T11:47:21.246889615Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [11:44:34 INFO]: Timings Reset [11:44:34 INFO]: [DiscordLogger] [[11:44:34, 19:11:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\* [11:44:34 INFO]: [DiscordLog…"
-2026-11-19T11:47:21.248256766Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.quit.color,PASS,no wording to compare
-2026-11-19T11:47:21.248327178Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.chat.color,PASS,no wording to compare
-2026-11-19T11:47:21.248343190Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.gamemode.color,PASS,no wording to compare
-2026-11-19T11:47:21.248357670Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.teleport.color,PASS,no wording to compare
-2026-11-19T11:47:21.248384356Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.death.color,PASS,no wording to compare
-2026-11-19T11:47:21.248394712Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.advancement.color,PASS,no wording to compare
-2026-11-19T11:47:21.248406085Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
-2026-11-19T11:47:21.248415054Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:21.248424149Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:21.248455322Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:21.248483440Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:21.248498205Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:21.248509402Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:21.248520679Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.join.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248536552Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.quit.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248548532Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.chat.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248559690Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248573102Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248586328Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.death.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248640282Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
-2026-11-19T11:47:21.248654526Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
-2026-11-19T11:47:21.248666971Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
-2026-11-19T11:47:21.248678217Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
-2026-11-19T11:47:21.248690650Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
-2026-11-19T11:47:21.248732648Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
-2026-11-19T11:47:21.248751688Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
-2026-11-19T11:47:21.248763666Z,44517352864,2.6.0,1.8.8,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
-2026-11-19T11:49:00.672506204Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
-2026-11-19T11:49:00.672559910Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
-2026-11-19T11:49:00.672573385Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
-2026-11-19T11:49:00.672584092Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.start.color,PASS,no wording to compare
-2026-11-19T11:49:00.672593098Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
-2026-11-19T11:49:00.672601266Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
-2026-11-19T11:49:00.672609864Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
-2026-11-19T11:49:00.672616824Z,44517352864,2.6.0,1.8.8,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383443213Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
-2026-11-19T11:53:21.383518980Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
-2026-11-19T11:53:21.383537049Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
-2026-11-19T11:53:21.383551976Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
-2026-11-19T11:53:21.383565542Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
-2026-11-19T11:53:21.383580683Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
-2026-11-19T11:53:21.383591987Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
-2026-11-19T11:53:21.383602888Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
-2026-11-19T11:53:21.383614395Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383626062Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383654243Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383666877Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383677883Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383688651Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383699538Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383710626Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
-2026-11-19T11:53:21.383723605Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383735525Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383746658Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383762007Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383771804Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383783280Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383792985Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383803051Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
-2026-11-19T11:53:21.383813953Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T11:53:21.383825569Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T11:53:21.383836768Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T11:53:21.383847337Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383862428Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383874531Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383886361Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383896829Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383906489Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383915882Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
-2026-11-19T11:53:21.383927256Z,44517352864,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
-2026-11-19T11:54:08.987559704Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T11:54:08.987609978Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T11:54:08.987622606Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T11:54:08.987632022Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T11:54:08.987639346Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T11:54:08.987646406Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T11:54:08.987675820Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T11:54:08.987702102Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T11:54:08.987714482Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T11:54:08.987725934Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T11:54:08.987732672Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T11:54:08.987739833Z,44517352864,2.6.0,1.8.8,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
-2026-11-19T12:00:42.948886115Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
-2026-11-19T12:00:42.948958610Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
-2026-11-19T12:00:42.948974830Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
-2026-11-19T12:00:42.948988267Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
-2026-11-19T12:00:42.948999818Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
-2026-11-19T12:00:42.949009722Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
-2026-11-19T12:00:42.949018147Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949026682Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
-2026-11-19T12:00:42.949034887Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
-2026-11-19T12:00:42.949042521Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
-2026-11-19T12:00:42.949050807Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
-2026-11-19T12:00:42.949059393Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
-2026-11-19T12:00:42.949066480Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949073736Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949080841Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949088492Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949096050Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [11:56:40 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [11:56:40 INFO]: DiscordLogger configuration reloaded (8 ms). [11:56:43 …"
-2026-11-19T12:00:42.949107073Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949114977Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949122966Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949131608Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
-2026-11-19T12:00:42.949139231Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
-2026-11-19T12:00:42.949146796Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
-2026-11-19T12:00:42.949155836Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949163294Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [11:58:48 INFO]: [DiscordLogger] [[11:58:48, 19:11:2026]] Player Join: Player1 joined the server [11:58:48 INFO]: DRIVER-OK fake reset […"
-2026-11-19T12:00:42.949172696Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949180816Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949190114Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
-2026-11-19T12:00:42.949199438Z,44517352864,2.6.0,1.8.8,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
-2026-11-19T12:08:46.745706564Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.player-join,PASS,no wording to compare
-2026-11-19T12:08:46.745753049Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
-2026-11-19T12:08:46.745766712Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
-2026-11-19T12:08:46.745775423Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.player-command,PASS,no wording to compare
-2026-11-19T12:08:46.745782355Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.server-command,PASS,no wording to compare
-2026-11-19T12:08:46.745789614Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
-2026-11-19T12:08:46.745795970Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
-2026-11-19T12:08:46.745801849Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.description,PASS,no wording to compare
-2026-11-19T12:08:46.745807721Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
-2026-11-19T12:08:46.745812926Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
-2026-11-19T12:08:46.745818648Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
-2026-11-19T12:08:46.745839866Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
-2026-11-19T12:08:46.745849271Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
-2026-11-19T12:08:46.745856916Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
-2026-11-19T12:08:46.745900423Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
-2026-11-19T12:08:46.745913746Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
-2026-11-19T12:08:46.745949141Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
-2026-11-19T12:08:46.745958588Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
-2026-11-19T12:08:46.745966187Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
-2026-11-19T12:08:46.745973853Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
-2026-11-19T12:08:46.745983032Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
-2026-11-19T12:08:46.745990499Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
-2026-11-19T12:08:46.745998339Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
-2026-11-19T12:08:46.746006385Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
-2026-11-19T12:08:46.746015528Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
-2026-11-19T12:08:46.746023984Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
-2026-11-19T12:08:46.746031356Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
-2026-11-19T12:08:46.746038576Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
-2026-11-19T12:08:46.746046734Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.freeze,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746055743Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
-2026-11-19T12:08:46.746062895Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.hot-floor,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746070611Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.cramming,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746077501Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.dragon-breath,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746084255Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
-2026-11-19T12:08:46.746090753Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.kill,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746097816Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
-2026-11-19T12:08:46.746104349Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.world-border,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746113112Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.sonic-boom,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746121365Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.campfire,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746128518Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
-2026-11-19T12:08:46.746146564Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fly-into-wall,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746153154Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.dryout,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746158100Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
-2026-11-19T12:08:46.746163421Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
-2026-11-19T12:08:46.746168840Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
-2026-11-19T12:08:46.746174028Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
-2026-11-19T12:08:46.746178789Z,44517352864,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
-2026-11-19T12:10:16.787196173Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
-2026-11-19T12:10:16.787246080Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
-2026-11-19T12:10:16.787257249Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
-2026-11-19T12:10:16.787265297Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
-2026-11-19T12:10:16.787272025Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
-2026-11-19T12:10:16.787278278Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
-2026-11-19T12:10:16.787284236Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
-2026-11-19T12:10:16.787289838Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
-2026-11-19T12:10:16.787295818Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [12:09:30 INFO]: [DiscordLogger] `[12:09:30, 19:11:2026]` - **Player Quit**: Player1 left the server [12:09:30 INFO]: DRIVER-OK quit [12:09:30 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [12:09:32 I…"
-2026-11-19T12:10:16.787304331Z,44517352864,2.6.0,1.8.8,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
-2026-11-19T11:46:04.952651292Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
-2026-11-19T11:46:04.953926113Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
-2026-11-19T11:46:04.953947855Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
-2026-11-19T11:46:04.953964140Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.start.color,PASS,no wording to compare
-2026-11-19T11:46:04.953979292Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
-2026-11-19T11:46:04.953996617Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
-2026-11-19T11:46:04.954010157Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
-2026-11-19T11:46:04.954023627Z,44517352864,2.6.0,26.3,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
-2026-11-19T11:47:04.344272299Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T11:47:04.344320951Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T11:47:04.344334691Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
-2026-11-19T11:47:04.344345838Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T11:47:04.344355882Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
-2026-11-19T11:47:04.344380719Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T11:47:04.344396562Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
-2026-11-19T11:47:04.344417824Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T11:47:04.344431013Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
-2026-11-19T11:47:04.344441158Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T11:47:04.344450752Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
-2026-11-19T11:47:04.344460306Z,44517352864,2.6.0,26.3,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
-2026-11-19T11:48:45.113624830Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
-2026-11-19T11:48:45.113673682Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
-2026-11-19T11:48:45.113689175Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
-2026-11-19T11:48:45.113702215Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
-2026-11-19T11:48:45.113714673Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
-2026-11-19T11:48:45.113726631Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
-2026-11-19T11:48:45.113738668Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
-2026-11-19T11:48:45.113750065Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
-2026-11-19T11:48:45.113761913Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [11:47:58 INFO]: [DiscordLogger] `[11:47:58, 19:11:2026]` - **Player Quit**: Player1 left the server [11:47:58 INFO]: DRIVER-OK quit [11:47:58 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [11:48:00 I…"
-2026-11-19T11:48:45.113776043Z,44517352864,2.6.0,26.3,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
-2026-11-19T11:52:15.605652890Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.player-join,PASS,no wording to compare
-2026-11-19T11:52:15.605695213Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
-2026-11-19T11:52:15.605707080Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
-2026-11-19T11:52:15.605717035Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.player-command,PASS,no wording to compare
-2026-11-19T11:52:15.605728402Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.server-command,PASS,no wording to compare
-2026-11-19T11:52:15.605737585Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
-2026-11-19T11:52:15.605746268Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
-2026-11-19T11:52:15.605754991Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.description,PASS,no wording to compare
-2026-11-19T11:52:15.605763533Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
-2026-11-19T11:52:15.605771766Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
-2026-11-19T11:52:15.605779968Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
-2026-11-19T11:52:15.605788971Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
-2026-11-19T11:52:15.605797083Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
-2026-11-19T11:52:15.605804985Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.shot-by,PASS,no wording to compare
-2026-11-19T11:52:15.605813006Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.shot,PASS,no wording to compare
-2026-11-19T11:52:15.605821229Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
-2026-11-19T11:52:15.605843351Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
-2026-11-19T11:52:15.605853997Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
-2026-11-19T11:52:15.605864052Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
-2026-11-19T11:52:15.605874888Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
-2026-11-19T11:52:15.605904502Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
-2026-11-19T11:52:15.605915478Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
-2026-11-19T11:52:15.605927305Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
-2026-11-19T11:52:15.605937701Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
-2026-11-19T11:52:15.605948346Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
-2026-11-19T11:52:15.605958651Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
-2026-11-19T11:52:15.605968636Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
-2026-11-19T11:52:15.605978531Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
-2026-11-19T11:52:15.605989327Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
-2026-11-19T11:52:15.605999121Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
-2026-11-19T11:52:15.606009577Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.freeze,PASS,no wording to compare
-2026-11-19T11:52:15.606019642Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
-2026-11-19T11:52:15.606027072Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.hot-floor,PASS,no wording to compare
-2026-11-19T11:52:15.606034343Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.cramming,PASS,no wording to compare
-2026-11-19T11:52:15.606057037Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.dragon-breath,PASS,no wording to compare
-2026-11-19T11:52:15.606067082Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
-2026-11-19T11:52:15.606077237Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.kill,PASS,no wording to compare
-2026-11-19T11:52:15.606087061Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
-2026-11-19T11:52:15.606096795Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.world-border,PASS,no wording to compare
-2026-11-19T11:52:15.606106119Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.sonic-boom,PASS,no wording to compare
-2026-11-19T11:52:15.606116064Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.campfire,PASS,no wording to compare
-2026-11-19T11:52:15.606123565Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
-2026-11-19T11:52:15.606131647Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fly-into-wall,PASS,no wording to compare
-2026-11-19T11:52:15.606139188Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.dryout,PASS,no wording to compare
-2026-11-19T11:52:15.606146509Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
-2026-11-19T11:52:15.606154190Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
-2026-11-19T11:52:15.606161671Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PASS,no wording to compare
-2026-11-19T11:52:15.606181490Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
-2026-11-19T11:52:15.606191535Z,44517352864,2.6.0,26.3,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
-2026-11-19T11:55:24.175018312Z,44517352864,2.6.0,26.3,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [11:52:38 INFO]: ************************************************************************************* [11:52:38 INFO]: [DiscordLogger] [[11:52:38, 19:11:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.…"
-2026-11-19T11:55:24.175075696Z,44517352864,2.6.0,26.3,log.player.*,log.player.quit.color,PASS,no wording to compare
-2026-11-19T11:55:24.175092171Z,44517352864,2.6.0,26.3,log.player.*,log.player.chat.color,PASS,no wording to compare
-2026-11-19T11:55:24.175104278Z,44517352864,2.6.0,26.3,log.player.*,log.player.gamemode.color,PASS,no wording to compare
-2026-11-19T11:55:24.175115064Z,44517352864,2.6.0,26.3,log.player.*,log.player.teleport.color,PASS,no wording to compare
-2026-11-19T11:55:24.175129285Z,44517352864,2.6.0,26.3,log.player.*,log.player.death.color,PASS,no wording to compare
-2026-11-19T11:55:24.175139961Z,44517352864,2.6.0,26.3,log.player.*,log.player.advancement.color,PASS,no wording to compare
-2026-11-19T11:55:24.175149966Z,44517352864,2.6.0,26.3,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
-2026-11-19T11:55:24.175160221Z,44517352864,2.6.0,26.3,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
-2026-11-19T11:55:24.175170396Z,44517352864,2.6.0,26.3,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
-2026-11-19T11:55:24.175179720Z,44517352864,2.6.0,26.3,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
-2026-11-19T11:55:24.175189234Z,44517352864,2.6.0,26.3,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
-2026-11-19T11:55:24.175198678Z,44517352864,2.6.0,26.3,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
-2026-11-19T11:55:24.175208032Z,44517352864,2.6.0,26.3,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
-2026-11-19T11:55:24.175217435Z,44517352864,2.6.0,26.3,log.player.*,log.player.join.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175226799Z,44517352864,2.6.0,26.3,log.player.*,log.player.quit.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175235883Z,44517352864,2.6.0,26.3,log.player.*,log.player.chat.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175244776Z,44517352864,2.6.0,26.3,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175253529Z,44517352864,2.6.0,26.3,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175263363Z,44517352864,2.6.0,26.3,log.player.*,log.player.death.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175272517Z,44517352864,2.6.0,26.3,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
-2026-11-19T11:55:24.175281450Z,44517352864,2.6.0,26.3,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
-2026-11-19T11:55:24.175290884Z,44517352864,2.6.0,26.3,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
-2026-11-19T11:55:24.175300548Z,44517352864,2.6.0,26.3,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
-2026-11-19T11:55:24.175310813Z,44517352864,2.6.0,26.3,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
-2026-11-19T11:55:24.175320738Z,44517352864,2.6.0,26.3,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
-2026-11-19T11:55:24.175330392Z,44517352864,2.6.0,26.3,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
-2026-11-19T11:55:24.175339566Z,44517352864,2.6.0,26.3,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.903934918Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
-2026-11-19T12:00:22.903976620Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
-2026-11-19T12:00:22.903987436Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
-2026-11-19T12:00:22.903996259Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
-2026-11-19T12:00:22.904004170Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
-2026-11-19T12:00:22.904011351Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
-2026-11-19T12:00:22.904017971Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
-2026-11-19T12:00:22.904026483Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
-2026-11-19T12:00:22.904033554Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904040875Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904048015Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904055526Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904062086Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904068435Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904075856Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904082917Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
-2026-11-19T12:00:22.904090328Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904112600Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904121944Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904132350Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904169444Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904198708Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904207671Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904216654Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
-2026-11-19T12:00:22.904226338Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:00:22.904235792Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:00:22.904244615Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
-2026-11-19T12:00:22.904253068Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904262121Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904272356Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904281400Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904291224Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904300187Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904308990Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
-2026-11-19T12:00:22.904318845Z,44517352864,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
-2026-11-19T12:07:25.801874561Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
-2026-11-19T12:07:25.801944895Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
-2026-11-19T12:07:25.801956842Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
-2026-11-19T12:07:25.801966447Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
-2026-11-19T12:07:25.801975200Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
-2026-11-19T12:07:25.801983612Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
-2026-11-19T12:07:25.801991514Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.801999726Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
-2026-11-19T12:07:25.802008799Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
-2026-11-19T12:07:25.802015820Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
-2026-11-19T12:07:25.802022650Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
-2026-11-19T12:07:25.802029550Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
-2026-11-19T12:07:25.802035809Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802042088Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802048528Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802054617Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802061026Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [12:03:05 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [12:03:05 INFO]: DiscordLogger configuration reloaded (5 ms). [12:03:08 …"
-2026-11-19T12:07:25.802069309Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802075718Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802082708Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802089068Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
-2026-11-19T12:07:25.802095457Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
-2026-11-19T12:07:25.802101326Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
-2026-11-19T12:07:25.802108436Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.log_recipe_advancements,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802114756Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802121205Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [12:05:22 INFO]: [DiscordLoggerDriver] DRIVER-OK advancement [12:05:22 INFO]: [DiscordLogger] Log filters active: 4 rule(s). [12:05:22 I…"
-2026-11-19T12:07:25.802128676Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802134865Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802141245Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
-2026-11-19T12:07:25.802147534Z,44517352864,2.6.0,26.3,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
 2026-11-20T11:47:37.969926334Z,44729940702,2.6.0,1.16.5,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [11:44:50 INFO]: [DiscordLogger] [[11:44:50, 20:11:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\* [11:44:50 INFO]: [DiscordLogger] Log filters active: 16 rul…"
 2026-11-20T11:47:37.971117490Z,44729940702,2.6.0,1.16.5,log.player.*,log.player.quit.color,PASS,no wording to compare
 2026-11-20T11:47:37.971146412Z,44729940702,2.6.0,1.16.5,log.player.*,log.player.chat.color,PASS,no wording to compare
@@ -24338,3 +23656,516 @@ run_at,run_id,plugin_version,mc_version,category,key,verdict,detail
 2026-12-19T09:42:03.775447759Z,50469725314,2.6.0,26.3,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
 2026-12-19T09:42:03.775455470Z,50469725314,2.6.0,26.3,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
 2026-12-19T09:42:03.775461792Z,50469725314,2.6.0,26.3,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
+2026-12-20T09:28:27.367966006Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
+2026-12-20T09:28:27.368935563Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
+2026-12-20T09:28:27.368962125Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
+2026-12-20T09:28:27.368971950Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
+2026-12-20T09:28:27.368980748Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
+2026-12-20T09:28:27.368988682Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
+2026-12-20T09:28:27.368997998Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
+2026-12-20T09:28:27.369005555Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
+2026-12-20T09:28:27.369013258Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [09:27:40 INFO]: [DiscordLogger] `[09:27:40, 20:12:2026]` - **Player Quit**: Player1 left the server [09:27:40 INFO]: DRIVER-OK quit [09:27:40 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [09:27:42 I…"
+2026-12-20T09:28:27.369023467Z,50607400439,2.6.0,1.12.2,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
+2026-12-20T09:34:17.256927732Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.player-join,PASS,no wording to compare
+2026-12-20T09:34:17.256976685Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
+2026-12-20T09:34:17.256988019Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
+2026-12-20T09:34:17.256997472Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.player-command,PASS,no wording to compare
+2026-12-20T09:34:17.257005228Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.server-command,PASS,no wording to compare
+2026-12-20T09:34:17.257014272Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
+2026-12-20T09:34:17.257021477Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
+2026-12-20T09:34:17.257028398Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.description,PASS,no wording to compare
+2026-12-20T09:34:17.257035267Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
+2026-12-20T09:34:17.257042138Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
+2026-12-20T09:34:17.257049454Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
+2026-12-20T09:34:17.257057699Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
+2026-12-20T09:34:17.257065285Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
+2026-12-20T09:34:17.257071942Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.shot-by,PASS,no wording to compare
+2026-12-20T09:34:17.257078171Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.shot,PASS,no wording to compare
+2026-12-20T09:34:17.257084721Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
+2026-12-20T09:34:17.257091129Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
+2026-12-20T09:34:17.257097178Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
+2026-12-20T09:34:17.257103226Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
+2026-12-20T09:34:17.257109311Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
+2026-12-20T09:34:17.257115054Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
+2026-12-20T09:34:17.257122041Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
+2026-12-20T09:34:17.257127585Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
+2026-12-20T09:34:17.257157614Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
+2026-12-20T09:34:17.257175651Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
+2026-12-20T09:34:17.257186390Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
+2026-12-20T09:34:17.257195527Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
+2026-12-20T09:34:17.257203675Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
+2026-12-20T09:34:17.257209882Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
+2026-12-20T09:34:17.257215780Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
+2026-12-20T09:34:17.257222242Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.freeze,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:34:17.257229707Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
+2026-12-20T09:34:17.257236223Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.hot-floor,PASS,no wording to compare
+2026-12-20T09:34:17.257242096Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.cramming,PASS,no wording to compare
+2026-12-20T09:34:17.257248165Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.dragon-breath,PASS,no wording to compare
+2026-12-20T09:34:17.257253922Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
+2026-12-20T09:34:17.257259835Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.kill,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:34:17.257265463Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
+2026-12-20T09:34:17.257270896Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.world-border,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:34:17.257276414Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.sonic-boom,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:34:17.257282756Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.campfire,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:34:17.257296866Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
+2026-12-20T09:34:17.257303030Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.fly-into-wall,PASS,no wording to compare
+2026-12-20T09:34:17.257308755Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.dryout,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:34:17.257314556Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
+2026-12-20T09:34:17.257320131Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
+2026-12-20T09:34:17.257325626Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PASS,no wording to compare
+2026-12-20T09:34:17.257331334Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
+2026-12-20T09:34:17.257337365Z,50607400439,2.6.0,1.12.2,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
+2026-12-20T09:38:37.080355740Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
+2026-12-20T09:38:37.080403260Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
+2026-12-20T09:38:37.080413030Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
+2026-12-20T09:38:37.080420689Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
+2026-12-20T09:38:37.080426769Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
+2026-12-20T09:38:37.080441926Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
+2026-12-20T09:38:37.080449493Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
+2026-12-20T09:38:37.080456313Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
+2026-12-20T09:38:37.080462863Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080469691Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080479884Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080486295Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080492666Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080503003Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080509662Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080516300Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.080522879Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080529310Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080615224Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080636805Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080647292Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080654679Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080661091Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080667041Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.080674024Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:38:37.080681699Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:38:37.080688197Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:38:37.080693630Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080699782Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080705583Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080718143Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080725048Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080731543Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080738028Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.080746058Z,50607400439,2.6.0,1.12.2,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:28.324578018Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
+2026-12-20T09:45:28.324635199Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
+2026-12-20T09:45:28.324644163Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
+2026-12-20T09:45:28.324651392Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
+2026-12-20T09:45:28.324657496Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
+2026-12-20T09:45:28.324662674Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
+2026-12-20T09:45:28.324667700Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324672638Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
+2026-12-20T09:45:28.324677379Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
+2026-12-20T09:45:28.324686658Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
+2026-12-20T09:45:28.324691918Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
+2026-12-20T09:45:28.324697220Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
+2026-12-20T09:45:28.324701860Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324706889Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324711792Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324716328Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324721236Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [09:41:08 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [09:41:08 INFO]: DiscordLogger configuration reloaded (12 ms). [09:41:11…"
+2026-12-20T09:45:28.324728129Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324733035Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324737595Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324743585Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
+2026-12-20T09:45:28.324748214Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
+2026-12-20T09:45:28.324753525Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
+2026-12-20T09:45:28.324758786Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.log_recipe_advancements,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324763598Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324768356Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [09:43:25 INFO]: [DiscordLoggerDriver] DRIVER-OK advancement [09:43:25 INFO]: [DiscordLogger] Log filters active: 4 rule(s). [09:43:25 I…"
+2026-12-20T09:45:28.324774902Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324779665Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324784627Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
+2026-12-20T09:45:28.324797575Z,50607400439,2.6.0,1.12.2,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
+2026-12-20T09:46:14.209512334Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:46:14.209585054Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:46:14.209670220Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:46:14.209683025Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
+2026-12-20T09:46:14.209702323Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
+2026-12-20T09:46:14.209711154Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
+2026-12-20T09:46:14.209718107Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
+2026-12-20T09:46:14.209725346Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
+2026-12-20T09:46:14.209732126Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
+2026-12-20T09:46:14.209738130Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
+2026-12-20T09:46:14.209744721Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
+2026-12-20T09:46:14.209750321Z,50607400439,2.6.0,1.12.2,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
+2026-12-20T09:47:47.465311778Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
+2026-12-20T09:47:47.465370356Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
+2026-12-20T09:47:47.465379600Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
+2026-12-20T09:47:47.465386595Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.start.color,PASS,no wording to compare
+2026-12-20T09:47:47.465392379Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
+2026-12-20T09:47:47.465397647Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
+2026-12-20T09:47:47.465401945Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
+2026-12-20T09:47:47.465405983Z,50607400439,2.6.0,1.12.2,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779397179Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [09:47:57 INFO]: Timings Reset [09:47:57 INFO]: [DiscordLogger] [[09:47:57, 20:12:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\* [09:47:57 INFO]: [DiscordLog…"
+2026-12-20T09:50:42.779452889Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.quit.color,PASS,no wording to compare
+2026-12-20T09:50:42.779467347Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.chat.color,PASS,no wording to compare
+2026-12-20T09:50:42.779476291Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.gamemode.color,PASS,no wording to compare
+2026-12-20T09:50:42.779490028Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.teleport.color,PASS,no wording to compare
+2026-12-20T09:50:42.779499217Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.death.color,PASS,no wording to compare
+2026-12-20T09:50:42.779505764Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.advancement.color,PASS,no wording to compare
+2026-12-20T09:50:42.779512107Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
+2026-12-20T09:50:42.779518634Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779524927Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779531074Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779536865Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779542030Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779547459Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
+2026-12-20T09:50:42.779552630Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.join.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779577388Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.quit.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779586657Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.chat.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779593720Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779601091Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779607093Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.death.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779613057Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
+2026-12-20T09:50:42.779618736Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
+2026-12-20T09:50:42.779624992Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
+2026-12-20T09:50:42.779631508Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
+2026-12-20T09:50:42.779637535Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
+2026-12-20T09:50:42.779643187Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
+2026-12-20T09:50:42.779649457Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
+2026-12-20T09:50:42.779655750Z,50607400439,2.6.0,1.12.2,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
+2026-12-20T09:29:53.554506088Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [09:27:07 INFO]: Timings Reset [09:27:07 INFO]: [DiscordLogger] [[09:27:07, 20:12:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\* [09:27:07 INFO]: [DiscordLog…"
+2026-12-20T09:29:53.555532467Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.quit.color,PASS,no wording to compare
+2026-12-20T09:29:53.555558976Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.chat.color,PASS,no wording to compare
+2026-12-20T09:29:53.555574960Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.gamemode.color,PASS,no wording to compare
+2026-12-20T09:29:53.555588069Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.teleport.color,PASS,no wording to compare
+2026-12-20T09:29:53.555601329Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.death.color,PASS,no wording to compare
+2026-12-20T09:29:53.555614168Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.advancement.color,PASS,no wording to compare
+2026-12-20T09:29:53.555627277Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
+2026-12-20T09:29:53.555639856Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
+2026-12-20T09:29:53.555652224Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
+2026-12-20T09:29:53.555664572Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
+2026-12-20T09:29:53.555676610Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
+2026-12-20T09:29:53.555686024Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
+2026-12-20T09:29:53.555695338Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
+2026-12-20T09:29:53.555704792Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.join.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555733084Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.quit.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555746964Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.chat.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555759853Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555772161Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555785060Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.death.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555803918Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
+2026-12-20T09:29:53.555822165Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
+2026-12-20T09:29:53.555834293Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
+2026-12-20T09:29:53.555845510Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
+2026-12-20T09:29:53.555856997Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
+2026-12-20T09:29:53.555868894Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
+2026-12-20T09:29:53.555877507Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
+2026-12-20T09:29:53.555886591Z,50607400439,2.6.0,1.8.8,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
+2026-12-20T09:37:41.678630243Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.player-join,PASS,no wording to compare
+2026-12-20T09:37:41.678680708Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
+2026-12-20T09:37:41.678692946Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
+2026-12-20T09:37:41.678702700Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.player-command,PASS,no wording to compare
+2026-12-20T09:37:41.678711924Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.server-command,PASS,no wording to compare
+2026-12-20T09:37:41.678720597Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
+2026-12-20T09:37:41.678730992Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
+2026-12-20T09:37:41.678739384Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.description,PASS,no wording to compare
+2026-12-20T09:37:41.678759013Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
+2026-12-20T09:37:41.678773254Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
+2026-12-20T09:37:41.678783890Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
+2026-12-20T09:37:41.678794546Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
+2026-12-20T09:37:41.678805001Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
+2026-12-20T09:37:41.678816889Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
+2026-12-20T09:37:41.678827735Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
+2026-12-20T09:37:41.678838591Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
+2026-12-20T09:37:41.678848806Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
+2026-12-20T09:37:41.678859412Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
+2026-12-20T09:37:41.678875466Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
+2026-12-20T09:37:41.678886131Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
+2026-12-20T09:37:41.678896637Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
+2026-12-20T09:37:41.678908865Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
+2026-12-20T09:37:41.678919160Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
+2026-12-20T09:37:41.678929786Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
+2026-12-20T09:37:41.678939650Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
+2026-12-20T09:37:41.678949896Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
+2026-12-20T09:37:41.678960411Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
+2026-12-20T09:37:41.678971347Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
+2026-12-20T09:37:41.678982614Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.freeze,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.678993931Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
+2026-12-20T09:37:41.679041761Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.hot-floor,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679055221Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.cramming,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679067339Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.dragon-breath,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679079918Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
+2026-12-20T09:37:41.679090664Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.kill,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679103653Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
+2026-12-20T09:37:41.679117804Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.world-border,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679128480Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.sonic-boom,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679156581Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.campfire,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679167137Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
+2026-12-20T09:37:41.679178293Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.fly-into-wall,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679188318Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.dryout,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679198693Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
+2026-12-20T09:37:41.679208858Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
+2026-12-20T09:37:41.679219294Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PROBABLY_FINE,"this server has no such damage cause, so the line cannot be reached here"
+2026-12-20T09:37:41.679229769Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
+2026-12-20T09:37:41.679236860Z,50607400439,2.6.0,1.8.8,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
+2026-12-20T09:38:37.788248822Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.788305035Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
+2026-12-20T09:38:37.788357402Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
+2026-12-20T09:38:37.788370391Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.start.color,PASS,no wording to compare
+2026-12-20T09:38:37.788382449Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.788393335Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
+2026-12-20T09:38:37.788403751Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
+2026-12-20T09:38:37.788414567Z,50607400439,2.6.0,1.8.8,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
+2026-12-20T09:39:22.161740037Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:39:22.161813115Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:39:22.161825564Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:39:22.161836009Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
+2026-12-20T09:39:22.161845673Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
+2026-12-20T09:39:22.161854957Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
+2026-12-20T09:39:22.161864020Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
+2026-12-20T09:39:22.161873565Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
+2026-12-20T09:39:22.161883489Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
+2026-12-20T09:39:22.161892953Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
+2026-12-20T09:39:22.161902758Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
+2026-12-20T09:39:22.161919713Z,50607400439,2.6.0,1.8.8,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
+2026-12-20T09:41:20.717481676Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
+2026-12-20T09:41:20.717529717Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
+2026-12-20T09:41:20.717542125Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
+2026-12-20T09:41:20.717552771Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
+2026-12-20T09:41:20.717562996Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
+2026-12-20T09:41:20.717575955Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
+2026-12-20T09:41:20.717585309Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
+2026-12-20T09:41:20.717593741Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
+2026-12-20T09:41:20.717604247Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [09:40:34 INFO]: [DiscordLogger] `[09:40:34, 20:12:2026]` - **Player Quit**: Player1 left the server [09:40:34 INFO]: DRIVER-OK quit [09:40:34 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [09:40:36 I…"
+2026-12-20T09:41:20.717617406Z,50607400439,2.6.0,1.8.8,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
+2026-12-20T09:45:40.341434273Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
+2026-12-20T09:45:40.341491307Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
+2026-12-20T09:45:40.341505007Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
+2026-12-20T09:45:40.341516785Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
+2026-12-20T09:45:40.341528192Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
+2026-12-20T09:45:40.341538677Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
+2026-12-20T09:45:40.341548311Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
+2026-12-20T09:45:40.341557645Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
+2026-12-20T09:45:40.341566939Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341578816Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341588831Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341597885Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341607118Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341619186Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341629892Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341639546Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
+2026-12-20T09:45:40.341649882Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341659676Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341669310Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341690582Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341699335Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341708038Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341744972Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341895040Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
+2026-12-20T09:45:40.341911594Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:45:40.341924153Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:45:40.341934528Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:45:40.341943661Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.341952655Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.341961197Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.341969239Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.341977862Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.341987817Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.341996389Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
+2026-12-20T09:45:40.342006134Z,50607400439,2.6.0,1.8.8,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
+2026-12-20T09:52:13.619189141Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
+2026-12-20T09:52:13.619239496Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
+2026-12-20T09:52:13.619249681Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
+2026-12-20T09:52:13.619257342Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
+2026-12-20T09:52:13.619264032Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
+2026-12-20T09:52:13.619270401Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
+2026-12-20T09:52:13.619278273Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619284572Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
+2026-12-20T09:52:13.619290681Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
+2026-12-20T09:52:13.619296630Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
+2026-12-20T09:52:13.619306274Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
+2026-12-20T09:52:13.619312924Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
+2026-12-20T09:52:13.619318563Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619324652Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619330480Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619336219Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619342057Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [09:48:10 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [09:48:10 INFO]: DiscordLogger configuration reloaded (7 ms). [09:48:14 …"
+2026-12-20T09:52:13.619349328Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619355467Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619361146Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619366994Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
+2026-12-20T09:52:13.619372723Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
+2026-12-20T09:52:13.619378391Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
+2026-12-20T09:52:13.619385371Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619391420Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [09:50:19 INFO]: [DiscordLogger] [[09:50:19, 20:12:2026]] Player Join: Player1 joined the server [09:50:19 INFO]: DRIVER-OK fake reset […"
+2026-12-20T09:52:13.619398901Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619405191Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619411690Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
+2026-12-20T09:52:13.619418190Z,50607400439,2.6.0,1.8.8,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
+2026-12-20T09:30:28.719527922Z,50607400439,2.6.0,26.3,log.player.*,log.player.join.color,WRONG,"missing expected content: 'color':11211469 --- last server output --- [09:27:42 INFO]: [DiscordLogger] [[09:27:42, 20:12:2026]] Server Command: CONSOLE ran: /discordlogger webhook https://discord.com/api/webhooks/1234567890123456789/\*\*\* [09:27:42 INFO]: [DiscordLogger] Log filters active: 16 rul…"
+2026-12-20T09:30:28.720509764Z,50607400439,2.6.0,26.3,log.player.*,log.player.quit.color,PASS,no wording to compare
+2026-12-20T09:30:28.720531919Z,50607400439,2.6.0,26.3,log.player.*,log.player.chat.color,PASS,no wording to compare
+2026-12-20T09:30:28.720543892Z,50607400439,2.6.0,26.3,log.player.*,log.player.gamemode.color,PASS,no wording to compare
+2026-12-20T09:30:28.720555941Z,50607400439,2.6.0,26.3,log.player.*,log.player.teleport.color,PASS,no wording to compare
+2026-12-20T09:30:28.720565698Z,50607400439,2.6.0,26.3,log.player.*,log.player.death.color,PASS,no wording to compare
+2026-12-20T09:30:28.720574323Z,50607400439,2.6.0,26.3,log.player.*,log.player.advancement.color,PASS,no wording to compare
+2026-12-20T09:30:28.720582510Z,50607400439,2.6.0,26.3,log.player.*,log.player.join.enabled,WRONG,sent something while switched off
+2026-12-20T09:30:28.720591034Z,50607400439,2.6.0,26.3,log.player.*,log.player.quit.enabled,PASS,correctly sent nothing
+2026-12-20T09:30:28.720599255Z,50607400439,2.6.0,26.3,log.player.*,log.player.chat.enabled,PASS,correctly sent nothing
+2026-12-20T09:30:28.720609132Z,50607400439,2.6.0,26.3,log.player.*,log.player.gamemode.enabled,PASS,correctly sent nothing
+2026-12-20T09:30:28.720630637Z,50607400439,2.6.0,26.3,log.player.*,log.player.teleport.enabled,PASS,correctly sent nothing
+2026-12-20T09:30:28.720639618Z,50607400439,2.6.0,26.3,log.player.*,log.player.death.enabled,PASS,correctly sent nothing
+2026-12-20T09:30:28.720647699Z,50607400439,2.6.0,26.3,log.player.*,log.player.advancement.enabled,PASS,correctly sent nothing
+2026-12-20T09:30:28.720683264Z,50607400439,2.6.0,26.3,log.player.*,log.player.join.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720710603Z,50607400439,2.6.0,26.3,log.player.*,log.player.quit.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720721459Z,50607400439,2.6.0,26.3,log.player.*,log.player.chat.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720729556Z,50607400439,2.6.0,26.3,log.player.*,log.player.gamemode.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720739100Z,50607400439,2.6.0,26.3,log.player.*,log.player.teleport.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720750220Z,50607400439,2.6.0,26.3,log.player.*,log.player.death.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720766341Z,50607400439,2.6.0,26.3,log.player.*,log.player.advancement.enabled,PASS,no wording to compare
+2026-12-20T09:30:28.720775611Z,50607400439,2.6.0,26.3,log.player.*,log.player.join.webhook,WRONG,went to the default webhook instead: /api/webhooks/1234567890123456789/acceptance-test-token
+2026-12-20T09:30:28.720783537Z,50607400439,2.6.0,26.3,log.player.*,log.player.quit.webhook,PASS,routed to its own webhook
+2026-12-20T09:30:28.720792771Z,50607400439,2.6.0,26.3,log.player.*,log.player.chat.webhook,PASS,routed to its own webhook
+2026-12-20T09:30:28.720801264Z,50607400439,2.6.0,26.3,log.player.*,log.player.gamemode.webhook,PASS,routed to its own webhook
+2026-12-20T09:30:28.720808900Z,50607400439,2.6.0,26.3,log.player.*,log.player.teleport.webhook,PASS,routed to its own webhook
+2026-12-20T09:30:28.720816008Z,50607400439,2.6.0,26.3,log.player.*,log.player.death.webhook,PASS,routed to its own webhook
+2026-12-20T09:30:28.720822670Z,50607400439,2.6.0,26.3,log.player.*,log.player.advancement.webhook,PASS,routed to its own webhook
+2026-12-20T09:34:02.707731238Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.player-join,PASS,no wording to compare
+2026-12-20T09:34:02.707776090Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.player-quit,PASS,no wording to compare
+2026-12-20T09:34:02.707788941Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.player-chat,PASS,no wording to compare
+2026-12-20T09:34:02.707802774Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.player-command,PASS,no wording to compare
+2026-12-20T09:34:02.707811058Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.server-command,PASS,no wording to compare
+2026-12-20T09:34:02.707819834Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.platform-field,PASS,no wording to compare
+2026-12-20T09:34:02.707828007Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.platform-bedrock,PASS,no wording to compare
+2026-12-20T09:34:02.707835064Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.description,PASS,no wording to compare
+2026-12-20T09:34:02.707841788Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.cause-field,PASS,no wording to compare
+2026-12-20T09:34:02.707848239Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.coords-field,PASS,no wording to compare
+2026-12-20T09:34:02.707865409Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.coords-value,PASS,no wording to compare
+2026-12-20T09:34:02.707873371Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.slain-by-player,PASS,no wording to compare
+2026-12-20T09:34:02.707879919Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.slain-by-mob,PASS,no wording to compare
+2026-12-20T09:34:02.707887464Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.shot-by,PASS,no wording to compare
+2026-12-20T09:34:02.707894152Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.shot,PASS,no wording to compare
+2026-12-20T09:34:02.707900697Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.unknown,PASS,no wording to compare
+2026-12-20T09:34:02.707907142Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fall,PASS,no wording to compare
+2026-12-20T09:34:02.707913631Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.lava,PASS,no wording to compare
+2026-12-20T09:34:02.707920585Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fire,PASS,no wording to compare
+2026-12-20T09:34:02.707927275Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fire-tick,PASS,no wording to compare
+2026-12-20T09:34:02.707934037Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.drowning,PASS,no wording to compare
+2026-12-20T09:34:02.707940954Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.suffocation,PASS,no wording to compare
+2026-12-20T09:34:02.707948238Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.void,PASS,no wording to compare
+2026-12-20T09:34:02.707955043Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.contact,PASS,no wording to compare
+2026-12-20T09:34:02.707961631Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.block-explosion,PASS,no wording to compare
+2026-12-20T09:34:02.707968366Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.entity-explosion,PASS,no wording to compare
+2026-12-20T09:34:02.707975341Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.magic,PASS,no wording to compare
+2026-12-20T09:34:02.707982073Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.poison,PASS,no wording to compare
+2026-12-20T09:34:02.707989138Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.wither,PASS,no wording to compare
+2026-12-20T09:34:02.707995855Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.starvation,PASS,no wording to compare
+2026-12-20T09:34:02.708002490Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.freeze,PASS,no wording to compare
+2026-12-20T09:34:02.708009308Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.lightning,PASS,no wording to compare
+2026-12-20T09:34:02.708016009Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.hot-floor,PASS,no wording to compare
+2026-12-20T09:34:02.708022608Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.cramming,PASS,no wording to compare
+2026-12-20T09:34:02.708029162Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.dragon-breath,PASS,no wording to compare
+2026-12-20T09:34:02.708035796Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.thorns,PASS,no wording to compare
+2026-12-20T09:34:02.708054110Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.kill,PASS,no wording to compare
+2026-12-20T09:34:02.708062114Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.suicide,PASS,no wording to compare
+2026-12-20T09:34:02.708069520Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.world-border,PASS,no wording to compare
+2026-12-20T09:34:02.708076374Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.sonic-boom,PASS,no wording to compare
+2026-12-20T09:34:02.708083386Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.campfire,PASS,no wording to compare
+2026-12-20T09:34:02.708090346Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.falling-block,PASS,no wording to compare
+2026-12-20T09:34:02.708098574Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.fly-into-wall,PASS,no wording to compare
+2026-12-20T09:34:02.708106800Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.dryout,PASS,no wording to compare
+2026-12-20T09:34:02.708120352Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.melting,PASS,no wording to compare
+2026-12-20T09:34:02.708127957Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.entity-attack,PASS,no wording to compare
+2026-12-20T09:34:02.708134962Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.entity-sweep-attack,PASS,no wording to compare
+2026-12-20T09:34:02.708141855Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.projectile,PASS,no wording to compare
+2026-12-20T09:34:02.708149727Z,50607400439,2.6.0,26.3,lang.yml discord.*,discord.death.causes.custom,PASS,no wording to compare
+2026-12-20T09:35:54.008512053Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.stop.enabled,PASS,no wording to compare
+2026-12-20T09:35:54.008568483Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.stop.color,PASS,no wording to compare
+2026-12-20T09:35:54.008583415Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.start.enabled,PASS,no wording to compare
+2026-12-20T09:35:54.008612245Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.start.color,PASS,no wording to compare
+2026-12-20T09:35:54.008623843Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.stop.webhook,PASS,routed to its own webhook
+2026-12-20T09:35:54.008635778Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.start.webhook,PASS,routed to its own webhook
+2026-12-20T09:35:54.008645816Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.stop.enabled,PASS,correctly sent nothing
+2026-12-20T09:35:54.008676621Z,50607400439,2.6.0,26.3,log.server.start/stop,log.server.start.enabled,PASS,correctly sent nothing
+2026-12-20T09:36:52.852930318Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.reload-ok,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:36:52.852982766Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.reload-no-webhook,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:36:52.852997206Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.reload-no-webhook-hint,PASS,the rewritten line came back from 'discordlogger reload'
+2026-12-20T09:36:52.853008138Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.webhook-usage,PASS,the rewritten line came back from 'discordlogger webhook'
+2026-12-20T09:36:52.853017334Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.webhook-where,PASS,the rewritten line came back from 'discordlogger webhook'
+2026-12-20T09:36:52.853026491Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.webhook-invalid,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
+2026-12-20T09:36:52.853035061Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.webhook-expected,PASS,the rewritten line came back from 'discordlogger webhook http://example.com/not-a-webhook'
+2026-12-20T09:36:52.853043255Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.regen-warning,PASS,the rewritten line came back from 'discordlogger regen'
+2026-12-20T09:36:52.853051417Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.regen-confirm,PASS,the rewritten line came back from 'discordlogger regen'
+2026-12-20T09:36:52.853072695Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.help-header,PASS,the rewritten line came back from 'discordlogger'
+2026-12-20T09:36:52.853083352Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.help-entry,PASS,the rewritten line came back from 'discordlogger'
+2026-12-20T09:36:52.853092668Z,50607400439,2.6.0,26.3,lang.yml chat.*,chat.unknown-subcommand,PASS,the rewritten line came back from 'discordlogger definitelynotasubcommand'
+2026-12-20T09:39:18.763556499Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-join,PASS,no wording to compare
+2026-12-20T09:39:18.763608545Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-quit,PASS,no wording to compare
+2026-12-20T09:39:18.763622159Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-chat,PASS,no wording to compare
+2026-12-20T09:39:18.763632879Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-command,PASS,no wording to compare
+2026-12-20T09:39:18.763642846Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-death,PASS,no wording to compare
+2026-12-20T09:39:18.763651375Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-teleport,PASS,no wording to compare
+2026-12-20T09:39:18.763683003Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.player-gamemode,PASS,no wording to compare
+2026-12-20T09:39:18.763691813Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.server-command,PASS,no wording to compare
+2026-12-20T09:39:18.763699357Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.explosion,WRONG,"nothing arrived with embeds off, though the same event posts with them on --- last server output --- [09:38:32 INFO]: [DiscordLogger] `[09:38:32, 20:12:2026]` - **Player Quit**: Player1 left the server [09:38:32 INFO]: DRIVER-OK quit [09:38:32 INFO]: [DiscordLoggerDriver] DRIVER-OK quit [09:38:34 I…"
+2026-12-20T09:39:18.763710117Z,50607400439,2.6.0,26.3,plain text (embeds off),plain-text.moderation-op,PASS,no wording to compare
+2026-12-20T09:43:51.305240466Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.color,PASS,no wording to compare
+2026-12-20T09:43:51.305285425Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.color,PASS,no wording to compare
+2026-12-20T09:43:51.305295621Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.color,PASS,no wording to compare
+2026-12-20T09:43:51.305303647Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.color,PASS,no wording to compare
+2026-12-20T09:43:51.305310863Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.color,PASS,no wording to compare
+2026-12-20T09:43:51.305317025Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.color,PASS,no wording to compare
+2026-12-20T09:43:51.305322330Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.color,PASS,no wording to compare
+2026-12-20T09:43:51.305329692Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.color,PASS,no wording to compare
+2026-12-20T09:43:51.305334940Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305339983Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305344881Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305350427Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305364633Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305370410Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305376823Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305381901Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,correctly sent nothing
+2026-12-20T09:43:51.305387559Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305394973Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305402069Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305408787Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305448726Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305465380Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305472014Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305477649Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.enabled,PASS,no wording to compare
+2026-12-20T09:43:51.305483571Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.kick.enabled,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:43:51.305489457Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.kick.color,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:43:51.305494420Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.kick.webhook,POTENTIAL_ERROR,"a real kick needs a connected client, which this harness cannot provide; both halves of the listener ran without faulting"
+2026-12-20T09:43:51.305499165Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.command.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305504539Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.server.explosion.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305510089Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.ban.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305515373Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.unban.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305520715Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.op.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305533710Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.deop.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305539266Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_toggle.webhook,PASS,routed to its own webhook
+2026-12-20T09:43:51.305545520Z,50607400439,2.6.0,26.3,log.server.* + log.moderation.*,log.moderation.whitelist_edit.webhook,PASS,routed to its own webhook
+2026-12-20T09:50:56.768387229Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,log.custom,PASS,no wording to compare
+2026-12-20T09:50:56.768432924Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,no wording to compare
+2026-12-20T09:50:56.768442999Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.death.show_coords,PASS,left the location out when switched off
+2026-12-20T09:50:56.768450737Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,embeds.author,PASS,no wording to compare
+2026-12-20T09:50:56.768456937Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,embeds.enabled,PASS,no wording to compare
+2026-12-20T09:50:56.768462567Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,embeds.enabled,PASS,switched to plain text
+2026-12-20T09:50:56.768470735Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.exempt_permission,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768475181Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,format.name,PASS,no wording to compare
+2026-12-20T09:50:56.768479320Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,format.nicknames,PASS,no wording to compare
+2026-12-20T09:50:56.768483587Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,format.nicknames,PASS,used the real name when switched off
+2026-12-20T09:50:56.768488478Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,format.placeholders,POTENTIAL_ERROR,a placeholder typed in chat did not survive as written; expansion of player-supplied text would be a leak
+2026-12-20T09:50:56.768493150Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,format.time,PASS,no wording to compare
+2026-12-20T09:50:56.768497420Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_advancements,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768501968Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_chat_containing,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768506653Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_commands,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768510788Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_death_causes,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768515046Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_explosion_sources,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [09:46:36 INFO]: [DiscordLogger] Log filters active: 9 rule(s). [09:46:36 INFO]: DiscordLogger configuration reloaded (5 ms). [09:46:39 …"
+2026-12-20T09:50:56.768521306Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_players,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768525772Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_teleport_causes,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768529955Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.ignored_worlds,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768534353Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,no wording to compare
+2026-12-20T09:50:56.768538736Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,left the platform out when switched off
+2026-12-20T09:50:56.768542741Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,log.player.join.show_platform,PASS,"left a Java player unlabelled, which is all that can be known -- nothing proves a player IS Java"
+2026-12-20T09:50:56.768547727Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.log_recipe_advancements,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768552366Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.minimum_chat_length,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768556656Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.minimum_explosion_blocks,POTENTIAL_ERROR,"the control did not post with this filter neutral, so the filter itself cannot be judged: 'dldriver explosion CREEPER' produced nothing --- last server output --- [09:48:53 INFO]: [DiscordLoggerDriver] DRIVER-OK advancement [09:48:53 INFO]: [DiscordLogger] Log filters active: 4 rule(s). [09:48:53 I…"
+2026-12-20T09:50:56.768561893Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.minimum_teleport_distance,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768566184Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.only_log_commands,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768570496Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,filters.respect_vanish,PASS,suppressed the event it was set to suppress
+2026-12-20T09:50:56.768574859Z,50607400439,2.6.0,26.3,filters.* + format.* + embeds.*,webhook.url,PASS,every event followed the main webhook when it changed
