@@ -40,7 +40,7 @@ public final class DriverPlugin extends JavaPlugin {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("usage: /dldriver <join|quit|chat|command|teleport|gamemode|death|explosion|advancement|fake> [args]");
+            sender.sendMessage("usage: /dldriver <join|quit|chat|command|teleport|gamemode|death|explosion|advancement|sign|book|bucket|itemframe|fire|plugin|lag|fake> [args]");
             return true;
         }
 
@@ -145,6 +145,27 @@ public final class DriverPlugin extends JavaPlugin {
                     fire("org.bukkit.event.player.PlayerTeleportEvent",
                             new Object[]{player, player.getLocation(),
                                     new org.bukkit.Location(world, 100, 70, 100)});
+                    break;
+                case "sign":
+                    fireSign(player, world, rest);
+                    break;
+                case "book":
+                    fireBook(player, rest);
+                    break;
+                case "bucket":
+                    fireBuckets(sender, player, world, rest);
+                    break;
+                case "itemframe":
+                    fireItemFrame(sender, player, world, rest);
+                    break;
+                case "fire":
+                    fireIgnites(sender, player, world, rest);
+                    break;
+                case "plugin":
+                    firePluginState(rest);
+                    break;
+                case "lag":
+                    stall(rest);
                     break;
                 default:
                     sender.sendMessage("DRIVER-ERROR unknown event " + what);
@@ -412,6 +433,203 @@ public final class DriverPlugin extends JavaPlugin {
      * naming the constructor it tried rather than silently sending a wrong event.
      */
     /**
+     * Text written on a sign.
+     *
+     * <p>A real block out of the world rather than a fake one. A Block costs nothing to
+     * obtain, answers truthfully about its world and coordinates, and the plugin prints
+     * exactly those -- so there is nothing a proxy would add except a way to be wrong.
+     *
+     * <p>Blank trailing lines are included on purpose: the listener joins the non-empty
+     * ones and says nothing at all when every line is blank, which is behaviour worth
+     * driving rather than tiptoeing around.
+     */
+    private void fireSign(Player player, World world, String text) throws Exception {
+        final String[] lines = {
+                text.isEmpty() ? "acceptance" : text, "second line", "", ""};
+        fireAdapting("org.bukkit.event.block.SignChangeEvent",
+                world.getBlockAt(10, 70, 10), player, lines);
+    }
+
+    /**
+     * A book being signed.
+     *
+     * <p>Only the signing matters: the listener ignores an unsigned edit, because a
+     * book is saved on every keystroke and logging each one would post a message a
+     * second. Two metas are offered because the constructor takes the book before and
+     * after, and the plugin reads the one after.
+     */
+    private void fireBook(Player player, String title) throws Exception {
+        final Object before = bookMeta(null);
+        // "book untitled" withholds the title, which is the only way to reach the
+        // plugin's fallback wording deliberately rather than by writing a blank one.
+        final Object after = bookMeta(
+                title.equalsIgnoreCase("untitled") ? null
+                        : title.isEmpty() ? "Acceptance" : title);
+        if (before == null || after == null) {
+            throw new IllegalStateException("this server would not make a BookMeta");
+        }
+        fireAdapting("org.bukkit.event.player.PlayerEditBookEvent",
+                player, Integer.valueOf(0), before, after, Boolean.TRUE);
+    }
+
+    /** A written book carrying a title and a page, or null where one cannot be made. */
+    private Object bookMeta(String title) {
+        final org.bukkit.inventory.ItemStack book =
+                new org.bukkit.inventory.ItemStack(org.bukkit.Material.WRITTEN_BOOK);
+        final org.bukkit.inventory.meta.ItemMeta meta = book.getItemMeta();
+        if (!(meta instanceof org.bukkit.inventory.meta.BookMeta)) return null;
+        final org.bukkit.inventory.meta.BookMeta b =
+                (org.bukkit.inventory.meta.BookMeta) meta;
+        b.setAuthor(Fake.NAME);
+        if (title != null) b.setTitle(title);
+        b.setPages(Arrays.asList("page one", "page two"));
+        return b;
+    }
+
+    /**
+     * A bucket emptied against a block, once per liquid the plugin reports.
+     *
+     * <p>Two blocks are offered because newer signatures take both the block the liquid
+     * lands in and the block that was clicked, and {@code fireAdapting} fills parameters
+     * by type in order. Both are real, so whichever the plugin reads is a true answer.
+     */
+    private void fireBuckets(CommandSender sender, Player player, World world, String only)
+            throws Exception {
+        int fired = 0;
+        for (String name : new String[]{"LAVA_BUCKET", "WATER_BUCKET"}) {
+            if (!only.isEmpty() && !name.toLowerCase(Locale.ROOT).startsWith(
+                    only.toLowerCase(Locale.ROOT))) {
+                continue;
+            }
+            final org.bukkit.Material bucket;
+            try {
+                bucket = org.bukkit.Material.valueOf(name);
+            } catch (IllegalArgumentException noSuchMaterial) {
+                continue;
+            }
+            fireAdapting("org.bukkit.event.player.PlayerBucketEmptyEvent",
+                    player,
+                    world.getBlockAt(11, 70, 10),
+                    world.getBlockAt(11, 69, 10),
+                    org.bukkit.block.BlockFace.UP,
+                    bucket,
+                    new org.bukkit.inventory.ItemStack(bucket));
+            fired++;
+            pause();
+        }
+        sender.sendMessage("DRIVER-COUNT bucket " + fired);
+        getLogger().info("DRIVER-COUNT bucket " + fired);
+    }
+
+    /**
+     * An item frame broken, by the fake player or by a mob.
+     *
+     * <p>{@code itemframe mob} drives the other half of
+     * {@code log.player.item_frame.players_only}: with it on, a frame broken by a
+     * creeper must produce nothing, and a setting whose "off" path is never driven is
+     * a setting nobody has tested.
+     */
+    private void fireItemFrame(CommandSender sender, Player player, World world, String by)
+            throws Exception {
+        final org.bukkit.entity.Entity frame = FakeEntity.hanging(world);
+        if (frame == null) {
+            sender.sendMessage("DRIVER-UNSUPPORTED no item frame on this server build");
+            getLogger().warning("DRIVER-UNSUPPORTED no item frame on this server build");
+            return;
+        }
+        final Object remover = by.equalsIgnoreCase("mob")
+                ? FakeEntity.of(org.bukkit.entity.EntityType.valueOf("CREEPER"), world)
+                : player;
+        if (remover == null) {
+            throw new IllegalStateException("this server would not make a remover");
+        }
+        // The hanging goes first: both it and the remover are Entities, and the
+        // parameters are filled by type in order, so offering them the other way round
+        // would hand the frame in as the thing that broke it.
+        fireAdapting("org.bukkit.event.hanging.HangingBreakByEntityEvent", frame, remover);
+    }
+
+    /**
+     * A block catching fire, once per cause this server declares.
+     *
+     * <p>Enumerated rather than listed, for the reason the deaths are: the set differs
+     * by version, and naming them here would make the driver a second place to keep in
+     * step with Minecraft. It also gives {@code filters.ignored_ignite_causes} something
+     * real to filter.
+     *
+     * <p>Lightning is fired with nobody holding the flint, which is the only way to
+     * reach the "the world" wording the plugin falls back to -- and the truthful shape
+     * for a strike, which has no player behind it.
+     */
+    private void fireIgnites(CommandSender sender, Player player, World world, String only)
+            throws Exception {
+        int fired = 0;
+        for (org.bukkit.event.block.BlockIgniteEvent.IgniteCause cause
+                : org.bukkit.event.block.BlockIgniteEvent.IgniteCause.values()) {
+            if (!only.isEmpty() && !only.equalsIgnoreCase(cause.name())) continue;
+            final boolean nobody = cause.name().equals("LIGHTNING");
+            if (nobody) {
+                fireAdapting("org.bukkit.event.block.BlockIgniteEvent",
+                        world.getBlockAt(13, 70, 13), cause);
+            } else {
+                fireAdapting("org.bukkit.event.block.BlockIgniteEvent",
+                        world.getBlockAt(13, 70, 13), cause, player);
+            }
+            fired++;
+            pause();
+        }
+        sender.sendMessage("DRIVER-COUNT fire " + fired);
+        getLogger().info("DRIVER-COUNT fire " + fired);
+    }
+
+    /**
+     * A plugin enabling or disabling, with this driver as the subject.
+     *
+     * <p>Really disabling something would end the sweep: the only plugins present are
+     * DiscordLogger, which is what is being tested, and this one, which is what is
+     * doing the testing. The event carries the plugin and the plugin's name and version
+     * are all the listener reads, so firing it against this plugin is the whole of what
+     * a real enable would deliver.
+     */
+    private void firePluginState(String which) throws Exception {
+        final String event = which.equalsIgnoreCase("disable")
+                ? "org.bukkit.event.server.PluginDisableEvent"
+                : "org.bukkit.event.server.PluginEnableEvent";
+        fireAdapting(event, this);
+    }
+
+    /**
+     * Real lag, by holding the main thread.
+     *
+     * <p>Not a fired event -- there is no lag event, and DiscordLogger does not ask the
+     * server for a tick rate. It schedules a task for every twenty ticks and measures
+     * how long that actually took, so the only honest way to drive it is to make the
+     * server genuinely late. Blocking here does that: this runs on the main thread, so
+     * the plugin's next sample really does find a second or more missing.
+     *
+     * <p>Three seconds by default, against a shipped threshold of 15 TPS. Twenty ticks
+     * owed in three seconds is about 6.7, comfortably under it, with room for a slow
+     * runner without becoming a sleep long enough for the harness to think the console
+     * has stopped answering.
+     *
+     * <p>The warning is rate limited to once every ten minutes by default, so a sweep
+     * driving this more than once has to set {@code cooldown_minutes} itself.
+     */
+    private void stall(String millis) throws Exception {
+        long hold = 3000L;
+        if (!millis.trim().isEmpty()) {
+            try {
+                hold = Math.max(1500L, Math.min(10000L, Long.parseLong(millis.trim())));
+            } catch (NumberFormatException notANumber) {
+                // Left at the default: a sweep that mistypes the argument should still
+                // drive lag rather than fail for a reason that has nothing to do with it.
+                hold = 3000L;
+            }
+        }
+        Thread.sleep(hold);
+    }
+
+    /**
      * Fires an event by matching what is offered to whatever constructor this version has.
      *
      * <p>Bukkit's event constructors change. EntityExplodeEvent gained an
@@ -425,17 +643,48 @@ public final class DriverPlugin extends JavaPlugin {
      * offered gets a harmless default; for an enum that is its first constant rather
      * than null, because these constructors reject null far more often than they reject
      * an unexpected value.
+     *
+     * <p><strong>The constructor is chosen by how much of what was offered it actually
+     * takes</strong>, not by how few parameters it has. Paper 1.16.5 declares two
+     * three-argument SignChangeEvents -- one taking {@code String[]} and one taking
+     * Paper's own {@code List<Component>} -- and with the counts equal the winner was
+     * whichever {@code getConstructors()} happened to return first. It returned the
+     * Component one, the lines fell through to the empty-list default, and the plugin
+     * was handed a sign with no text on it. It said nothing, correctly, and seven cases
+     * were graded as the plugin ignoring them.
+     *
+     * <p>That failed on exactly one of five versions, passed on the other four by luck
+     * of reflection ordering, and reported nothing anywhere: the event was built and
+     * fired, so there was no error to see. Counting what a constructor consumes makes
+     * the overload that carries the data win on merit instead.
      */
     private void fireAdapting(String eventClass, Object... offered) throws Exception {
         final Class<?> type = Class.forName(eventClass);
         Constructor<?> best = null;
+        int bestTaken = -1;
         final List<String> tried = new ArrayList<>();
         for (Constructor<?> c : type.getConstructors()) {
             tried.add(Arrays.toString(c.getParameterTypes()));
-            if (best == null || c.getParameterCount() < best.getParameterCount()) best = c;
+            final int taken = wouldTake(c, offered);
+            final boolean better = best == null
+                    || taken > bestTaken
+                    || (taken == bestTaken
+                            && c.getParameterCount() < best.getParameterCount());
+            if (better) {
+                best = c;
+                bestTaken = taken;
+            }
         }
         if (best == null) {
             throw new NoSuchMethodException(eventClass + " has no public constructor");
+        }
+        // Firing an event built entirely from defaults is not a test of anything, and
+        // it is indistinguishable from a pass when the plugin's listener declines to
+        // report the nothing it was given.
+        if (offered.length > 0 && bestTaken == 0) {
+            throw new NoSuchMethodException(eventClass + " has no constructor that takes "
+                    + "anything offered (" + Arrays.toString(offered) + "); this version "
+                    + "declares " + tried);
         }
 
         final Class<?>[] params = best.getParameterTypes();
@@ -450,6 +699,19 @@ public final class DriverPlugin extends JavaPlugin {
             throw new IllegalStateException(eventClass + " would not construct with "
                     + Arrays.toString(params) + "; this version offers " + tried, t);
         }
+    }
+
+    /** How many of the offered arguments this constructor would actually consume. */
+    private static int wouldTake(Constructor<?> c, Object[] offered) {
+        final boolean[] used = new boolean[offered.length];
+        for (Class<?> p : c.getParameterTypes()) {
+            pick(p, offered, used);
+        }
+        int taken = 0;
+        for (boolean b : used) {
+            if (b) taken++;
+        }
+        return taken;
     }
 
     /** The first unused argument this parameter will accept, or a harmless default. */

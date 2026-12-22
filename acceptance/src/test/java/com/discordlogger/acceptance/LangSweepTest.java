@@ -97,6 +97,58 @@ class LangSweepTest {
         // Reached only when there is no damage at all, which is the one way to ask for
         // the fallback deliberately instead of arriving at it by accident.
         LINES.add(new Line("discord.death.unknown", "dldriver death VOID none"));
+
+        // The v13 events. Every line below was unreadable until the acceptance driver
+        // learned to fire the event behind it; before that these thirty-six lines were
+        // listed as pending, which is an honest way of saying nobody had ever seen them
+        // come out of a running server.
+        //
+        // Switched on where the shipped default is off, and switched back afterwards
+        // from config.yml rather than from a value written in here.
+        for (String k : new String[]{"title", "player-field", "online-field"}) {
+            LINES.add(new Line("discord.first-join." + k, List.of("CONFIG log.player.first_join.enabled=true"), "dldriver join"));
+        }
+        for (String k : new String[]{"title", "player-field", "where-field", "text-field"}) {
+            LINES.add(new Line("discord.sign." + k, "dldriver sign"));
+        }
+        for (String k : new String[]{"title", "player-field", "title-field", "pages-field"}) {
+            LINES.add(new Line("discord.book." + k, "dldriver book"));
+        }
+        // The fallback for a book signed with no title, which needs a book that has one
+        // withheld rather than one that happens to be blank.
+        LINES.add(new Line("discord.book.untitled", "dldriver book untitled"));
+
+        for (String k : new String[]{"title", "player-field", "placed-field", "where-field"}) {
+            LINES.add(new Line("discord.bucket." + k, List.of("CONFIG log.player.bucket.enabled=true"), "dldriver bucket lava"));
+        }
+        LINES.add(new Line("discord.bucket.lava", List.of("CONFIG log.player.bucket.enabled=true"), "dldriver bucket lava"));
+        LINES.add(new Line("discord.bucket.water", List.of("CONFIG log.player.bucket.enabled=true"), "dldriver bucket water"));
+
+        for (String k : new String[]{"title", "broken-by-field", "what-field", "where-field"}) {
+            LINES.add(new Line("discord.item-frame." + k, "dldriver itemframe"));
+        }
+
+        LINES.add(new Line("discord.plugin.enabled-title", "dldriver plugin enable"));
+        LINES.add(new Line("discord.plugin.disabled-title", "dldriver plugin disable"));
+        LINES.add(new Line("discord.plugin.plugin-field", "dldriver plugin enable"));
+        LINES.add(new Line("discord.plugin.version-field", "dldriver plugin enable"));
+
+        for (String k : new String[]{"title", "cause-field", "where-field", "lit-by-field"}) {
+            LINES.add(new Line("discord.fire." + k, List.of("CONFIG log.server.fire.enabled=true"),
+                    "dldriver fire FLINT_AND_STEEL"));
+        }
+        // "the world" is what lit a fire nobody lit, and lightning is the only cause
+        // that reaches it honestly.
+        LINES.add(new Line("discord.fire.the-world", List.of("CONFIG log.server.fire.enabled=true"),
+                "dldriver fire LIGHTNING"));
+
+        for (String k : new String[]{"title", "tps-field", "threshold-field", "players-field"}) {
+            LINES.add(new Line("discord.lag." + k, List.of("CONFIG log.server.lag.cooldown_minutes=\"0\""), "dldriver lag"));
+        }
+
+        // Shared by every message that reports a place. Driven through the sign because
+        // it is the cheapest of the four that use it.
+        LINES.add(new Line("discord.where-value", "dldriver sign"));
     }
 
     /**
@@ -115,6 +167,40 @@ class LangSweepTest {
             out.add(new Line(key, "dldriver death " + cause));
         }
         return out;
+    }
+
+    /**
+     * A setting's value as config.yml ships it, written the way YAML wants it back.
+     *
+     * <p>Read from the shipped file rather than listed here, so a default that moves
+     * cannot leave this restoring a value the plugin no longer has.
+     */
+    private static String shippedValue(String key) throws Exception {
+        if (SHIPPED_CONFIG.isEmpty()) {
+            final Object root;
+            try (java.io.InputStream in = java.nio.file.Files.newInputStream(
+                    Path.of("..", "src", "main", "resources", "config.yml"))) {
+                root = new org.yaml.snakeyaml.Yaml().load(in);
+            }
+            flattenConfig(root, "", SHIPPED_CONFIG);
+        }
+        final Object v = SHIPPED_CONFIG.get(key);
+        if (v == null) throw new IllegalStateException("no shipped default for " + key);
+        return (v instanceof String) ? "\"" + v + "\"" : String.valueOf(v);
+    }
+
+    private static final Map<String, Object> SHIPPED_CONFIG = new LinkedHashMap<>();
+
+    private static void flattenConfig(Object node, String path, Map<String, Object> out) {
+        if (node instanceof Map) {
+            for (Map.Entry<?, ?> e : ((Map<?, ?>) node).entrySet()) {
+                final String k = path.isEmpty()
+                        ? String.valueOf(e.getKey()) : path + "." + e.getKey();
+                flattenConfig(e.getValue(), k, out);
+            }
+        } else {
+            out.put(path, node);
+        }
     }
 
     private static FakeDiscord discord;
@@ -246,7 +332,13 @@ class LangSweepTest {
             server.editLang(line.key(), "\"" + original.replace("\"", "'") + "\"");
             for (String s : line.setup()) {
                 if (s.startsWith("CONFIG ")) {
-                    server.editConfig("log.player.death.show_coords", "false");
+                    // Restored to whatever config.yml ships, not to a value written in
+                    // here. This used to reset log.player.death.show_coords whatever the
+                    // setup had actually changed, which was correct only while that was
+                    // the one key any case touched -- and would have left every later
+                    // key switched on, silently, for the rest of the run.
+                    final String k = s.substring("CONFIG ".length()).split("=", 2)[0];
+                    server.editConfig(k, shippedValue(k));
                 } else if (s.contains("fake")) {
                     server.command("dldriver fake reset");
                 }

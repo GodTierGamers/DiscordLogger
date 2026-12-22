@@ -100,6 +100,16 @@ class PlainTextSweepTest {
         // The whole point of this class. Set once and left alone: every case below runs
         // against a plugin configured the way an admin who prefers plain text runs it.
         server.editConfig("embeds.enabled", "false");
+        // Explosion logging ships switched off as of config v13, so the explosion case
+        // drove an event the plugin was correctly ignoring and read the silence as plain
+        // text being broken -- "nothing arrived with embeds off, though the same event
+        // posts with them on". It did post with them on, because the category sweep
+        // turns it on as the subject of its own case; this class had been relying on a
+        // default that moved underneath it.
+        //
+        // Every other case here drives an event that still ships on. If another is ever
+        // switched off by default, it needs a line beside this one.
+        server.editConfig("log.server.explosion.enabled", "true");
         // Deopped first so the moderation case has a state change to make.
         server.command("deop Player1");
         Sweeps.reload(server);

@@ -79,6 +79,24 @@ class ServerCategorySweepTest {
             new Category("log.server.explosion", null, "dldriver explosion",
                     "Explosion", true, null, null),
 
+            // The v13 server events, each driven by a command the driver gained for it.
+            //
+            // Fire ships off, as explosion does, so every case here switches it on --
+            // which is what the cases already do for the key under test.
+            new Category("log.server.fire", null, "dldriver fire FLINT_AND_STEEL",
+                    "Fire Lit", true, null, null),
+            // There is no lag event. The plugin schedules a task for every twenty ticks
+            // and measures how late it actually ran, so the driver holds the main thread
+            // for three seconds and the shortfall is real. Rate limiting is turned off
+            // in bootOnce, or only the first of these four cases would ever see a post.
+            new Category("log.server.lag", null, "dldriver lag", "Server Lag",
+                    false, null, null),
+            // Fired against the driver itself. Disabling a real plugin would end the
+            // sweep: the only two present are the one under test and the one doing the
+            // testing.
+            new Category("log.server.plugin", null, "dldriver plugin enable",
+                    "Plugin Enabled", false, null, null),
+
             // Each pair is a real state change in both directions, and both directions
             // are checked. Confirming only the drive would let a prime that silently
             // failed turn into a verdict against the plugin: if "op Player1" never ran,
@@ -139,6 +157,10 @@ class ServerCategorySweepTest {
                             + Sweeps.version() + Sweeps.serverContext(server));
         }
         Sweeps.prepare(server, discord);
+        // The lag warning is rate limited to once every ten minutes by default, which is
+        // right for a struggling server and fatal for four cases in a row: the first
+        // would post and the other three would be graded as the plugin ignoring them.
+        server.editConfig("log.server.lag.cooldown_minutes", "\"0\"");
 
         if (!Sweeps.stillResponding(server)) {
             throw new IllegalStateException("the server stopped accepting console commands on "
@@ -319,6 +341,28 @@ class ServerCategorySweepTest {
     }
 
     // -----------------------------------------------------------------------------
+
+    /**
+     * The tick rate the warning fires below.
+     *
+     * <p>Set under what the driver's stall produces and the same lag must go unreported.
+     * Without this the threshold could be ignored entirely and every case would still
+     * pass, because they all drive lag far below any plausible value.
+     */
+    @org.junit.jupiter.api.Test
+    @DisplayName("lag threshold")
+    void lagThresholdIsRead() throws Exception {
+        final String key = "log.server.lag.threshold_tps";
+        server.editConfig("log.server.lag.enabled", "true");
+        server.editConfig(key, "\"0.5\"");
+        Sweeps.reload(server);
+        Sweeps.quiesce(discord, 2000);
+        server.command("dldriver lag");
+        RESULTS.add(Grader.grade(new Grader.Expectation(key, false, null),
+                Sweeps.captureMatching(discord, "Server Lag", 8),
+                Sweeps.errorsSince(server)));
+        server.editConfig(key, "\"15.0\"");
+    }
 
     private void skipIfUndriveable(Category c) {
         Assumptions.assumeTrue(!c.needsFake() || playerEventsSupported,

@@ -67,6 +67,18 @@ final class Sweeps {
         // alongside every event under test. Ignoring them uses a filter the plugin
         // already has; that filter is exercised where it is the subject, not here.
         server.editConfig("filters.ignored_commands", "[\"dldriver\", \"discordlogger\"]");
+        // log.player.first_join fires on the same join as log.player.join, by design --
+        // the shipped config says so in as many words. Its title is "First Join", which
+        // contains the marker the join case waits for, so the sweep captured the
+        // first-join message and graded it as the join result: join was reported as
+        // sending while switched off, as using the wrong colour, and as ignoring its own
+        // webhook. Three failures, for a setting that was working correctly.
+        //
+        // Every join here is a first join -- the fake player meets a world created
+        // moments earlier -- so this cannot be avoided by picking a different player. A
+        // case that wants first_join switches it back on, the same way every other case
+        // sets the value it cares about.
+        server.editConfig("log.player.first_join.enabled", "false");
         reload(server);
         discord.reset();
     }
