@@ -15,13 +15,17 @@ Everything below was verified against the actual source at the time of writing; 
 
 ## Working agreement (binding — not suggestions)
 
-1. **Trunk-based**: branch off `main` (`feat/<name>`, `fix/<name>`), PR into `main`. Never commit directly to `main`.
+1. **Two long-lived branches**: branch off `dev` (`feat/<name>`, `fix/<name>`), PR into `dev`. Never commit directly to `dev` or `main`. `main` is only ever written by a `dev` → `main` merge, and that merge is the release — see *Branches, releases, and the nightly channel*.
 2. **Conventional Commit PR titles** (`feat:` / `fix:` / `docs:` / `chore:` / `refactor:` / `ci:` / `test:` …) — `lint-pr.yml` rejects anything else. The title becomes the changelog entry verbatim. Squash-merge.
 
    **Pick the type by what changes in the JAR, not by how much work it was.** Something under `scripts/`, `.github/` or `docs/` that never reaches a user's server is `chore:`, `ci:` or `docs:` however substantial it is — a new maintainer tool is not a feature of the plugin. The type no longer moves the version (see *Releasing* below), so this is now about the changelog reading honestly rather than about the number: a reader scanning "✨ Features" should find things they can actually use.
 3. **Verify before PR**: `mvn -B -ntp clean package` must pass — that runs the test suite, which gates CI. For listener/config changes, exercise on a real Paper server when practical.
 4. **Config changes travel in lockstep**: `config.yml` + listener + `EventRegistry` + `docs/assets/configs/v*/options.json` + `config.template.yml` + `docs/assets/configs/v*/config.yml` + the embedded block in `docs/config/v*/index.md` (see "Config file dictionary" below — four places, not two) in the same PR; run `python3 scripts/validate-config-generator.py` locally (CI runs it too).
-5. **Merging is a maintainer's call — you open PRs and stop.** Do not merge without an explicit, current instruction. This goes double for the **release-please Release PR**: merging it *is* the release. It exists to accumulate merged features (the batching role the old `dev` branch served) and stays open until the maintainer decides a feature compilation is ready to ship. Never merge it on general "go" energy from other work — it requires its own fresh "ship it," every single time, no exceptions, even if you were just told to merge something else.
+5. **Merging is a maintainer's call — you open PRs and stop.** Do not merge without an explicit, current instruction.
+
+   This goes double for the **`dev` → `main` merge, which *is* the release.** It requires its own fresh "ship it," every single time, no exceptions, even if you were just told to merge something else. General "go" energy from other work is never authorisation to ship.
+
+   The **prepare-release PR** release-please maintains on `dev` is a different thing and is *not* the release: it only bumps `pom.xml`, writes `CHANGELOG.md` and rewrites the config trailers, because `release-please-config.json` sets `"skip-github-release": true`. It still needs an instruction like any other merge, but merging it ships nothing. This split is deliberate — the irreversible step is now the one that obviously looks like a release, rather than a PR titled `chore:`.
 6. **Never hand-edit** `.release-please-manifest.json`, `CHANGELOG.md`, or `pom.xml`'s `<version>` — those belong to release-please.
 7. Keep this file current: workflow or architecture changes update AGENTS.md in the same PR. Update [ARCHITECTURE.md](ARCHITECTURE.md) too if the change is the kind a human contributor would want to know about narratively, not just as a reference fact.
 8. **AI attribution policy**: the README's *AI Disclosure* section is the single, project-level statement of AI involvement. Do **not** add per-commit or per-PR attribution — no `Co-Authored-By: Claude/AI` trailers, no "Generated with …" footers in commits or PR descriptions, no AI credits in code comments.
@@ -162,7 +166,8 @@ worker/                                Cloudflare Worker: exchanges the OAuth co
 .github/workflows/
   ci.yml                               build + compat-floor + validate-generator-data (path-filtered)
   lint-pr.yml                          Enforces Conventional Commit PR titles
-  release-please.yml                   Rolling Release PR on main + builds/attaches the stable JAR
+  release-please.yml                   Rolling prepare-release PR on dev (no tag, no release)
+  release.yml                          Ships on push to main: tag + Release + JAR + listings
   nightly.yml                          Cron + manual nightly beta builds from main
   sync-versions.yml                    Runs sync-versions.py on any push to main touching pom.xml
   check-listing-credentials.yml        Weekly --check-auth so a dead Modrinth PAT fails a cron, not a release
@@ -172,25 +177,36 @@ worker/                                Cloudflare Worker: exchanges the OAuth co
 
 ## Branches, releases, and the nightly channel
 
-**Trunk-based development.** `main` is the only long-lived branch; short-lived `feat/*` / `fix/*` branches PR into it. (A `dev` branch existed historically — it has been retired; if you see references to it anywhere, they're stale.)
+**Two long-lived branches: `dev` and `main`.** Short-lived `feat/*` / `fix/*` branches PR into **`dev`**, which is where everything accumulates. `main` holds exactly one thing: the code of the most recent release. Merging `dev` into `main` is how a release happens.
+
+(The project was trunk-based on `main` alone between July 2026 and December 2026, after an earlier `dev` branch was retired. `dev` came back deliberately — notes from the trunk-only period calling it retired are stale.)
+
+**Why `dev` is back, and the part that is easy to get backwards:** the live website deploys from `main`. Under trunk-only, a docs change went live the moment it merged — which meant the public site documented schema v13 and seven unreleased events while every server was running v12. Now docs ride the release like everything else, so **the live site always describes the plugin people can actually download**, and `dev.discordlogger.godtiergamers.xyz` shows what is coming. Do **not** "fix" this by routing docs-only PRs straight into `main`; keeping them in step is the entire point.
+
+**`main` never diverges from `dev`.** Every version bump, changelog entry and generated file lands on `dev` first and reaches `main` through the release merge. Nothing is ever committed to `main` that `dev` does not already have, so there is no back-merge step — if you find yourself wanting one, something upstream is wrong and the fix is there, not a merge.
 
 ### Releasing
-1. Conventional commits accumulate on `main` (squash-merged PR titles).
-2. `release-please.yml` maintains a rolling **Release PR**: the version comes from release-please's **default** strategy, so a `fix:` or `chore:` bumps the patch and a `feat:` bumps the minor (see item 7 — the doc claimed otherwise for two releases), `CHANGELOG.md` from commit titles, `pom.xml` bumped natively, and `config.yml`'s annotated trailer line rewritten (the `(x-release-please-version)` marker — `ConfigMigrator` ignores everything after the `V<n>` number, verified).
-3. **Merging the Release PR is the release.** The next `release-please.yml` run (triggered by that merge) tags `v<version>` and publishes the GitHub Release with the changelog as its body.
-4. The same workflow run's `build-artifact` job then checks out the tag, stamps `BUILT <DD-MM-YYYY>` onto the trailer, builds with `-Ddl.build.channel=stable`, and attaches `DiscordLogger-v<version>.jar` + `.sha256`. (The build lives in the same run rather than a `release: published` listener because events created with the built-in `GITHUB_TOKEN` don't trigger other workflows — a separate listener would never fire. See Gotchas.)
-5. **Config schema revisions (`v<N>` → `v<N+1>`) stay manual and deliberate** — bump the `V<n>` trailer, add `docs/assets/configs/v<n>/`, wire the generator config. Never inferred from commits. See the RUNBOOK below.
-6. **A release version can never go backwards.** `scripts/check-version-floor.py` runs inside `release-please.yml` whenever a Release PR exists and fails the run if the proposed number is below the floor: strictly above the released version in `.release-please-manifest.json`, and at or above the base version of every tag, **nightlies included**. A `v2.7.0-BETA.1` tag means 2.7.0 has been built and published, so 2.6.2 afterwards would renumber history.
+1. Conventional commits accumulate on **`dev`** (squash-merged PR titles).
+2. `release-please.yml` — named *Prepare Release*, running on pushes to `dev` with `target-branch: dev` — maintains a rolling **prepare-release PR**: the version comes from release-please's **default** strategy, so a `fix:` or `chore:` bumps the patch and a `feat:` bumps the minor (see item 8 — the doc claimed otherwise for two releases), `CHANGELOG.md` from commit titles, `pom.xml` bumped natively, and `config.yml`'s annotated trailer line rewritten (the `(x-release-please-version)` marker — `ConfigMigrator` ignores everything after the `V<n>` number, verified). It creates **no tag and no GitHub Release**: `"skip-github-release": true`.
+3. Merging that PR into `dev` prepares the release and ships nothing. **Merge it in the same sitting as step 4** — between the two, `dev` carries a version number that no tag backs yet, and landing new features in that window produces a prepare PR for the *next* version on top of an unshipped one.
+4. **Merging `dev` into `main` is the release.** `release.yml` reads the version out of `pom.xml`, and if no tag carries it yet, tags the merge commit, publishes the GitHub Release with that version's `CHANGELOG.md` section as the body, then builds and attaches the JAR and mirrors it onto the listings.
+
+   **Use a merge commit, not a squash.** Squashing `dev` into `main` collapses every conventional commit into one and destroys the history release-please and `nightly.yml` both read.
+
+   Every job is gated on the tag being absent, so a push to `main` that is *not* a release — a revert, a direct fix — does nothing, and re-running is a no-op rather than a second release.
+5. `release.yml`'s `build-artifact` job checks out the tag, stamps `BUILT <DD-MM-YYYY>` onto the trailer, builds with `-Ddl.build.channel=stable`, and attaches `DiscordLogger-v<version>.jar` + `.sha256`. (The build lives in the same run rather than a `release: published` listener because events created with the built-in `GITHUB_TOKEN` don't trigger other workflows — a separate listener would never fire. See Gotchas.)
+6. **Config schema revisions (`v<N>` → `v<N+1>`) stay manual and deliberate** — bump the `V<n>` trailer, add `docs/assets/configs/v<n>/`, wire the generator config. Never inferred from commits. See the RUNBOOK below.
+7. **A release version can never go backwards.** `scripts/check-version-floor.py` runs twice — inside `release-please.yml` whenever a prepare PR exists, and again inside `release.yml` against the number actually being shipped — and fails the run if the proposed number is below the floor: strictly above the released version in `.release-please-manifest.json`, and at or above the base version of every tag, **nightlies included**. A `v2.7.0-BETA.1` tag means 2.7.0 has been built and published, so 2.6.2 afterwards would renumber history.
 
    This exists because it happened. Accumulated `feat:` commits had the Release PR at 2.7.0; a `fix:` carrying `Release-As: 2.6.1` merged and dragged it down, silently. **`Release-As:` is absolute, not a minimum** — it overrides whatever the prefixes produced, in either direction. A version that falls reads as "no update" to every server already running the higher one, so the update checker goes quiet rather than loud.
 
    The guard refuses; it does not repair. The fix is a newer commit carrying a `Release-As:` at or above the floor.
 
-7. **Force a specific version:** a commit whose message has a `Release-As: X.Y.Z` footer retargets the Release PR (and `nightly.yml`'s version computation, which honors the same footer) to that exact version regardless of what the versioning strategy would produce.
+8. **Force a specific version:** a commit whose message has a `Release-As: X.Y.Z` footer retargets the prepare-release PR (and `nightly.yml`'s version computation, which honors the same footer) to that exact version regardless of what the versioning strategy would produce.
 
-8. **The commit prefix moves the version, and the maintainer still states the number.** `release-please-config.json` carries no `versioning` key, so release-please's default applies: `feat:` bumps the minor, everything else bumps the patch, and a `!`/BREAKING change would bump the **major**.
+9. **The commit prefix moves the version, and the maintainer still states the number.** `release-please-config.json` carries no `versioning` key, so release-please's default applies: `feat:` bumps the minor, everything else bumps the patch, and a `!`/BREAKING change would bump the **major**.
 
-   **The maintainer states patch vs minor every time. Never infer it, and never propose a bump that wasn't asked for.** The mechanism either way is a `Release-As: X.Y.Z` footer in a commit body (`squash_merge_commit_message` is `PR_BODY`, so it survives the squash), which overrides whatever the prefixes produced. Told nothing, the number is whatever the accumulated prefixes make it — so **read the Release PR's title before merging it** rather than assuming.
+   **The maintainer states patch vs minor every time. Never infer it, and never propose a bump that wasn't asked for.** The mechanism either way is a `Release-As: X.Y.Z` footer in a commit body (`squash_merge_commit_message` is `PR_BODY`, so it survives the squash), which overrides whatever the prefixes produced. Told nothing, the number is whatever the accumulated prefixes make it — so **read the prepare-release PR's title before merging it** rather than assuming.
 
    **A major here means a ground-up rewrite, not a breaking change.** v1 was the first attempt at this plugin; v2 is this codebase, rebuilt from scratch. A config schema break, a dropped Minecraft version, a removed key — none of those are majors, and the migrator exists precisely so they don't have to be. Treat any impulse to suggest v3 as almost certainly wrong. The practical consequence of the paragraph above: a `!` or a `BREAKING CHANGE:` footer would cut v3 by itself, so don't write one.
 
@@ -317,8 +333,10 @@ Path-filtered (`dorny/paths-filter`), three jobs behind a `changes` gate:
 Concurrency cancels superseded runs. Branch protection requires `build`, `validate-generator-data` and `lint`; `compat-floor` is not (yet) in the required list.
 
 ### Repo settings that matter (configured, not in files)
-- "Allow GitHub Actions to create and approve pull requests" **must stay enabled** — release-please cannot open its Release PR without it.
-- Branch protection on `main` requires the `build`, `validate-generator-data`, and `lint` checks; merged branches auto-delete.
+- "Allow GitHub Actions to create and approve pull requests" **must stay enabled** — release-please cannot open its prepare-release PR without it.
+- **`dev` is the default branch.** That is not cosmetic: `schedule`-triggered workflows only ever run the copy of their file on the default branch, so with `main` default, an edit to `nightly.yml` or `poll-metrics.yml` would not take effect until the next release. It also makes new PRs target `dev` without anyone remembering to change the base.
+- Branch protection on **both** `dev` and `main` requires the `build`, `validate-generator-data`, and `lint` checks; merged branches auto-delete. `main` protected but `dev` open would move every unchecked merge one branch to the left and change nothing else.
+- **Merge commits must be allowed on `main`.** The `dev` → `main` release merge has to be a merge commit: squashing it collapses the conventional commits that `release-please` and `nightly.yml` both read.
 - **Squash-merge title source must be `PR_TITLE`, not the default `COMMIT_OR_PR_TITLE`.** With the default, a single-commit PR uses that commit's message instead of the (lint-checked) PR title when squashed — silently bypassing `lint-pr.yml`'s whole purpose. Verify with `gh api repos/OWNER/REPO --jq .squash_merge_commit_title`.
 
 ## Runtime architecture
@@ -756,7 +774,7 @@ mvn -B -ntp -DskipTests clean package && unzip -p target/*.jar config.yml | tail
 
 #### Phase 6 — publication freezes it
 
-14. Merging the Release PR ships the schema and **freezes it permanently**. From that moment `docs/assets/configs/v<N>/` and the shipped keys are history: the next key change opens `v<N+1>`.
+14. The `dev` → `main` release merge ships the schema and **freezes it permanently**. From that moment `docs/assets/configs/v<N>/` and the shipped keys are history: the next key change opens `v<N+1>`.
 15. **Versions are never skipped**, and a schema that was opened but never published is not "used up" — it stays open and keeps accumulating changes until a release ships it.
 
 #### Per-event sub-options (`extras`)
@@ -854,7 +872,7 @@ Renders straight from the releases API. Nightly builds (tag matches `-BETA.N`) g
 - **GITHUB_TOKEN-created events don't trigger other workflows.** A separate workflow listening for `release: published` will never fire for a release that release-please itself created — this is why the JAR-build step lives inside `release-please.yml`'s own run instead of a standalone listener.
 - **A required branch-protection check that can't yet report will block every PR forever.** If you add a new required status check (e.g. `lint-pr.yml`), it can only start reporting once its own workflow file exists on `main` — don't mark it required until after that first merge, or remove it from the required list temporarily while the workflow itself is mid-rollout.
 - **`squash_merge_commit_title` must be `PR_TITLE`, not the GitHub default `COMMIT_OR_PR_TITLE`.** Otherwise a single-commit PR's original (unvetted) commit message silently wins over the lint-checked PR title when squashed onto `main` — quietly defeating the whole point of `lint-pr.yml`.
-- **Bot-authored PRs (release-please's Release PR) will show no CI checks at all**, and that's expected, not broken — `pull_request_target` workflows don't execute against them the normal way. Merge with the admin/override option.
+- **Bot-authored PRs (release-please's prepare-release PR) will show no CI checks at all**, and that's expected, not broken — `pull_request_target` workflows don't execute against them the normal way. Merge with the admin/override option.
 - **`schedule`-triggered workflows only run using the copy of the workflow file on the repo's default branch.** If you edit `nightly.yml` on a feature branch, the cron won't pick up the change until that branch merges — use `workflow_dispatch` to test it in the meantime.
 - **`.gitignore`'s `Icon?` line used to swallow `docs/assets/icons/`, and a new image vanished on `git add` without a word.** The pattern is there for Finder's custom-folder file, which is `Icon` plus a carriage return and cannot be written in a `.gitignore` — hence the wildcard, which on a case-insensitive filesystem also matches a directory called `icons`. Already-tracked files stay tracked, so the repo looked fine for as long as nobody added an image. There is now an explicit `!docs/assets/icons/` beside it. Check `git check-ignore -v <path>` before concluding a file "didn't get added".
 - **A nightly's channel is a compiled-in fact (`BuildInfo`), never parsed from its own version string.** A version string is trivially renameable; don't add any logic anywhere that infers `stable`/`nightly`/`dev` by pattern-matching a version number instead of reading `BuildInfo`.
@@ -875,5 +893,5 @@ Renders straight from the releases API. Nightly builds (tag matches `-BETA.N`) g
 - **No committed AI/editor tooling config.** `CLAUDE.md`, `.claude/`, `.cursor*`, `.aider*`, `.windsurfrules`, `*.local.md` and friends are gitignored — they're local preference, not project state. `AGENTS.md` (this file) is the one tracked, AI-agent-facing reference; `ARCHITECTURE.md` and `CONTRIBUTING.md` serve that role for humans.
 - **No `dependency-reduced-pom.xml`.** It was committed historically; it's gitignored and its generation is disabled (`<createDependencyReducedPom>false</createDependencyReducedPom>` in the shade plugin config). It only matters when publishing to a Maven repo so consumers don't inherit shaded deps — this plugin ships as a JAR on GitHub Releases and is never consumed as a Maven artifact. Don't re-add it.
 - **No `release-spec.md` / `release-changelog-builder-config.json` / `release-on-merge.yml`** — replaced by release-please. Any reference to them (old docs, old issues, old habits) is stale.
-- **No `dev` branch** — retired in favor of trunk-based development on `main`.
+- **No `release-on-merge.yml`** and no second release path — `release-please.yml` prepares on `dev`, `release.yml` ships on `main`, and that is all of it.
 - **The July 2026 discarded work is not the current v10.** An unreleased effort (v2.1.7 + a website rewrite + a "config v10") was deliberately abandoned then; the maintainer keeps an archive outside the repo. The v10 that exists today was built fresh afterwards and shipped in **2.2.0** — it is real, current, and in `docs/assets/configs/v10/`. Old notes calling v10 speculative or nonexistent describe the abandoned attempt, not this one.

@@ -1,30 +1,19 @@
-name: Release Please
+name: Prepare Release
 
-# Runs on every push to main. Maintains the rolling Release PR; when that PR
-# is merged, the same run creates the tag + GitHub Release AND builds/attaches
-# the stable JAR. The build lives in this workflow (not a `release: published`
-# listener) deliberately: events created with the built-in GITHUB_TOKEN do not
-# trigger other workflows, so a separate release-triggered workflow would
-# never fire for release-please's releases.
+# Runs on every push to dev. Maintains the rolling "prepare release" PR: the
+# version bump in pom.xml, CHANGELOG.md, the manifest, and the config trailers.
+#
+# It deliberately creates NO tag and NO GitHub Release -- release-please-config.json
+# sets "skip-github-release": true. Shipping is a separate, human act: merging dev
+# into main, which `release.yml` turns into the tag, the release and the listings.
+# So this PR is safe to merge; it only prepares.
 
 on:
   push:
-    branches: [main]
-
-  # Re-publish an already-tagged release to the listings without cutting a new
-  # one. A publish that can only ever run as a side effect of the release commit
-  # strands the release when it fails -- which is exactly what happened to
-  # v2.2.0, where Hangar succeeded and Modrinth 400'd, leaving no way to retry
-  # short of faking another release.
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Existing release tag to publish to Modrinth/Hangar, e.g. v2.2.0"
-        required: true
-        type: string
+    branches: [dev]
 
 concurrency:
-  group: release-please-${{ github.ref }}
+  group: prepare-release-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -34,21 +23,22 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
-    outputs:
-      releases_created: ${{ steps.release.outputs.releases_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: googleapis/release-please-action@v5
         id: release
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          target-branch: dev
 
       # Release-As is absolute, not a minimum. A footer saying 2.6.1 wins even when
       # the commits already justify 2.7.0 -- which happened: the Release PR sat at
       # 2.7.0, a fix carrying "Release-As: 2.6.1" merged, and the number went
       # backwards with nothing to say so. A version that goes down reads as "no
       # update" to every server already on the higher one.
+      #
+      # Checked here AND again in release.yml: this catches it while it is still a
+      # PR, that catches it against the number actually being shipped.
       - name: Checkout (full history + tags)
         if: ${{ steps.release.outputs.pr != '' }}
         uses: actions/checkout@v7
@@ -62,161 +52,3 @@ jobs:
         run: |
           python3 scripts/check-version-floor.py --selftest
           python3 scripts/check-version-floor.py --from-pr-json
-
-  build-artifact:
-    needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout (full history + tags)
-        uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
-
-      - name: Resolve release tag
-        id: tag
-        env:
-          TAG_OUTPUT: ${{ needs.release-please.outputs.tag_name }}
-        run: |
-          set -euo pipefail
-          git fetch --tags --force
-          TAG="${TAG_OUTPUT:-}"
-          if [ -z "$TAG" ]; then
-            # Fallback: newest stable tag (release-please just pushed it)
-            TAG="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | grep -Ev -- '-BETA\.' | sort -V | tail -n1)"
-          fi
-          [ -n "$TAG" ] || { echo "Could not resolve release tag"; exit 1; }
-          echo "Building release artifact for $TAG"
-          git checkout "$TAG"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
-      - name: Read Java version from pom.xml
-        id: javaver
-        run: echo "version=$(grep -oE '<dl.build.jdk>[0-9]+' pom.xml | grep -oE '[0-9]+')" >> "$GITHUB_OUTPUT"
-
-      - name: Set up JDK
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: ${{ steps.javaver.outputs.version }}
-          cache: maven
-
-      - name: Stamp build date into the config trailers
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import re, datetime
-
-          # Every config file the plugin ships carries the same trailer, so every
-          # one has to be stamped. Missing lang.yml left it claiming the source
-          # version, with the release-please marker still in it, in a file users open.
-          paths = [
-              "src/main/resources/config.yml",
-              "src/main/resources/lang.yml",
-          ]
-          built = datetime.datetime.utcnow().strftime("%d-%m-%Y")
-
-          # Trailer already contains the correct released version (release-please
-          # rewrote it in the merged Release PR) -- we only append the build date.
-          # The optional BUILT/annotation suffixes are consumed too so this stays
-          # idempotent if it's ever run more than once against the same checkout.
-          pattern = re.compile(
-              r"(CONFIG VERSION V\d+, SHIPPED WITH v[0-9][^\s(]*)"
-              r"(?:\s+BUILT\s+\S+)?(?:\s*\([^)]*\))?"
-          )
-
-          def repl(m):
-              return f"{m.group(1)} BUILT {built}"
-
-          for path in paths:
-              with open(path, "r", encoding="utf-8") as f:
-                  text = f.read()
-
-              new_text, n = pattern.subn(repl, text, count=1)
-              if n == 0:
-                  raise SystemExit("Could not find CONFIG VERSION trailer in " + path)
-
-              with open(path, "w", encoding="utf-8") as f:
-                  f.write(new_text)
-
-              print(f"Stamped build date {built} into {path}")
-          PY
-
-      - name: Build (skip tests for speed)
-        run: |
-          mvn -B -ntp -DskipTests \
-            -Ddl.build.channel=stable \
-            -Ddl.build.date=$(date -u +%d-%m-%Y) \
-            clean package
-
-      - name: Rename artifact + checksum
-        id: jar
-        run: |
-          set -euo pipefail
-          src="$(ls -1 target/*.jar | grep -v -E 'sources|javadoc|original' | head -n1)"
-          version="${{ steps.tag.outputs.tag }}"
-          version="${version#v}"
-          dest="target/DiscordLogger-v${version}.jar"
-          cp "$src" "$dest"
-          sha256sum "$dest" > "${dest}.sha256"
-          echo "file=$dest" >> "$GITHUB_OUTPUT"
-
-      - name: Attach artifacts to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release upload "${{ steps.tag.outputs.tag }}" \
-            "${{ steps.jar.outputs.file }}" \
-            "${{ steps.jar.outputs.file }}.sha256" \
-            --clobber
-
-  # Mirrors the stable release onto the Modrinth and Hangar listings, which is
-  # where most server owners actually look. Runs after build-artifact so the JAR
-  # is already attached to the GitHub Release: Hangar links straight to that
-  # asset, so its downloads land on GitHub's counter.
-  publish-listings:
-    needs: [release-please, build-artifact]
-    # `always()` is required because both needs are skipped on a manual dispatch;
-    # without it the job would be skipped too. The tag is whichever of the two
-    # paths supplied one.
-    if: >-
-      ${{ always() && (
-        needs.release-please.outputs.releases_created == 'true'
-        || github.event_name == 'workflow_dispatch'
-      ) }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-
-      - name: Download the released JAR
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
-        run: |
-          set -euo pipefail
-          mkdir -p target
-          gh release download "$TAG" --pattern '*.jar' --dir target
-          ls -l target
-
-      - name: Publish to the listings
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          HANGAR_API_KEY: ${{ secrets.HANGAR_API_KEY }}
-          # The project id is not a secret -- it is on the public project page -- so it
-          # is a repository variable. Both are read at publish time and CurseForge is
-          # skipped, loudly, until they exist; a release must not fail over a listing
-          # that has not been created yet.
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
-          TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
-        run: |
-          set -euo pipefail
-          jar="$(ls -1 target/*.jar | head -n1)"
-          python3 scripts/publish-listings.py --jar "$jar" --tag "$TAG"
