@@ -1,0 +1,272 @@
+name: Release
+
+# Merging dev into main IS the release. This workflow is what makes that true:
+# it reads the version out of pom.xml (release-please already bumped it on dev,
+# in the prepare-release PR), and if no tag carries that version yet it tags the
+# merge commit, publishes the GitHub Release with the changelog section as its
+# body, builds and attaches the stable JAR, and mirrors it onto the listings.
+#
+# Every step is conditional on the tag being absent, so a push to main that is
+# not a release -- a direct docs fix, a revert -- does nothing at all. Running it
+# twice for the same version is a no-op rather than a second release.
+#
+# The build lives in this workflow rather than a `release: published` listener
+# deliberately: events created with the built-in GITHUB_TOKEN do not trigger
+# other workflows, so a separate release-triggered workflow would never fire.
+
+on:
+  push:
+    branches: [main]
+
+  # Re-publish an already-tagged release to the listings without cutting a new
+  # one. A publish that can only ever run as a side effect of the release commit
+  # strands the release when it fails -- which is exactly what happened to
+  # v2.2.0, where Hangar succeeded and Modrinth 400'd, leaving no way to retry
+  # short of faking another release.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish to Modrinth/Hangar, e.g. v2.7.0"
+        required: true
+        type: string
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  ship:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.decide.outputs.released }}
+      tag: ${{ steps.decide.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Is this push a release?
+        id: decide
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+
+          # Same expression sync-versions.py uses: <version> sits at project level,
+          # and taking "the first <version> in the file" would find a dependency's.
+          VERSION="$(python3 - <<'PY'
+          import re, sys
+          text = open("pom.xml", encoding="utf-8").read()
+          m = re.search(r"<artifactId>discordlogger</artifactId>\s*<version>([^<]+)</version>", text)
+          if not m:
+              sys.exit("pom.xml: could not read the project <version>")
+          print(m.group(1).strip())
+          PY
+          )"
+          TAG="v${VERSION}"
+          echo "pom.xml says ${VERSION}"
+
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "${TAG} already exists — this push is not a release."
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "${TAG} does not exist yet — releasing."
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      # Checked on the prepare PR too. Repeated here because that check can only
+      # see what release-please PROPOSED; this one sees what is actually shipping,
+      # which is the number servers compare themselves against.
+      - name: Refuse a release version that goes backwards
+        if: ${{ steps.decide.outputs.released == 'true' }}
+        run: |
+          python3 scripts/check-version-floor.py --selftest
+          python3 scripts/check-version-floor.py --proposed "${{ steps.decide.outputs.version }}"
+
+      - name: Extract this version's changelog section
+        if: ${{ steps.decide.outputs.released == 'true' }}
+        env:
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, sys
+
+          version = os.environ["VERSION"]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+
+          # Headings look like "## [2.7.0](compare-link) (2026-12-22)". Match the
+          # version inside the brackets, then take everything up to the next "## ".
+          start = re.search(r"^##+ \[?" + re.escape(version) + r"\]?.*$", text, re.M)
+          if not start:
+              sys.exit("CHANGELOG.md has no section for " + version)
+          rest = text[start.end():]
+          end = re.search(r"^##+ \[?\d+\.\d+\.\d+", rest, re.M)
+          body = (rest[:end.start()] if end else rest).strip()
+
+          if not body:
+              sys.exit("CHANGELOG.md section for " + version + " is empty")
+
+          with open("release-notes.md", "w", encoding="utf-8") as f:
+              f.write(body + "\n")
+          print("Release notes (%d chars):\n%s" % (len(body), body[:500]))
+          PY
+
+      - name: Tag and publish the release
+        if: ${{ steps.decide.outputs.released == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.decide.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" \
+            --target "${{ github.sha }}" \
+            --title "$TAG" \
+            --notes-file release-notes.md
+          echo "Published $TAG"
+
+  build-artifact:
+    needs: ship
+    if: ${{ needs.ship.outputs.released == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.ship.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Read Java version from pom.xml
+        id: javaver
+        run: echo "version=$(grep -oE '<dl.build.jdk>[0-9]+' pom.xml | grep -oE '[0-9]+')" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ steps.javaver.outputs.version }}
+          cache: maven
+
+      - name: Stamp build date into the config trailers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, datetime
+
+          # Every config file the plugin ships carries the same trailer, so every
+          # one has to be stamped. Missing lang.yml left it claiming the source
+          # version, with the release-please marker still in it, in a file users open.
+          paths = [
+              "src/main/resources/config.yml",
+              "src/main/resources/lang.yml",
+          ]
+          built = datetime.datetime.utcnow().strftime("%d-%m-%Y")
+
+          # Trailer already contains the correct released version (release-please
+          # rewrote it in the merged prepare PR) -- we only append the build date.
+          # The optional BUILT/annotation suffixes are consumed too so this stays
+          # idempotent if it's ever run more than once against the same checkout.
+          pattern = re.compile(
+              r"(CONFIG VERSION V\d+, SHIPPED WITH v[0-9][^\s(]*)"
+              r"(?:\s+BUILT\s+\S+)?(?:\s*\([^)]*\))?"
+          )
+
+          def repl(m):
+              return f"{m.group(1)} BUILT {built}"
+
+          for path in paths:
+              with open(path, "r", encoding="utf-8") as f:
+                  text = f.read()
+
+              new_text, n = pattern.subn(repl, text, count=1)
+              if n == 0:
+                  raise SystemExit("Could not find CONFIG VERSION trailer in " + path)
+
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(new_text)
+
+              print(f"Stamped build date {built} into {path}")
+          PY
+
+      - name: Build (skip tests for speed)
+        run: |
+          mvn -B -ntp -DskipTests \
+            -Ddl.build.channel=stable \
+            -Ddl.build.date=$(date -u +%d-%m-%Y) \
+            clean package
+
+      - name: Rename artifact + checksum
+        id: jar
+        run: |
+          set -euo pipefail
+          src="$(ls -1 target/*.jar | grep -v -E 'sources|javadoc|original' | head -n1)"
+          version="${{ needs.ship.outputs.tag }}"
+          version="${version#v}"
+          dest="target/DiscordLogger-v${version}.jar"
+          cp "$src" "$dest"
+          sha256sum "$dest" > "${dest}.sha256"
+          echo "file=$dest" >> "$GITHUB_OUTPUT"
+
+      - name: Attach artifacts to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "${{ needs.ship.outputs.tag }}" \
+            "${{ steps.jar.outputs.file }}" \
+            "${{ steps.jar.outputs.file }}.sha256" \
+            --clobber
+
+  # Mirrors the stable release onto the Modrinth and Hangar listings, which is
+  # where most server owners actually look. Runs after build-artifact so the JAR
+  # is already attached to the GitHub Release: Hangar links straight to that
+  # asset, so its downloads land on GitHub's counter.
+  publish-listings:
+    needs: [ship, build-artifact]
+    # `always()` is required because both needs are skipped on a manual dispatch;
+    # without it the job would be skipped too. The tag is whichever of the two
+    # paths supplied one.
+    if: >-
+      ${{ always() && (
+        needs.ship.outputs.released == 'true'
+        || github.event_name == 'workflow_dispatch'
+      ) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Download the released JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || needs.ship.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p target
+          gh release download "$TAG" --pattern '*.jar' --dir target
+          ls -l target
+
+      - name: Publish to the listings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          HANGAR_API_KEY: ${{ secrets.HANGAR_API_KEY }}
+          # The project id is not a secret -- it is on the public project page -- so it
+          # is a repository variable. Both are read at publish time and CurseForge is
+          # skipped, loudly, until they exist; a release must not fail over a listing
+          # that has not been created yet.
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          TAG: ${{ inputs.tag || needs.ship.outputs.tag }}
+        run: |
+          set -euo pipefail
+          jar="$(ls -1 target/*.jar | head -n1)"
+          python3 scripts/publish-listings.py --jar "$jar" --tag "$TAG"

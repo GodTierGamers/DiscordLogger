@@ -23,10 +23,10 @@ jobs:
       beta_n: ${{ steps.compute.outputs.beta_n }}
       prev_ref: ${{ steps.compute.outputs.prev_ref }}
     steps:
-      - name: Checkout main (full history + tags)
+      - name: Checkout dev (full history + tags)
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: dev
           fetch-depth: 0
 
       - name: Compute next nightly version
@@ -126,10 +126,10 @@ jobs:
     if: needs.plan.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main (full history + tags)
+      - name: Checkout dev (full history + tags)
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: dev
           fetch-depth: 0
 
       - name: Read Java version from pom.xml

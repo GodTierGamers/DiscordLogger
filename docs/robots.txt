@@ -3,6 +3,8 @@ layout: none
 sitemap: false
 ---
 User-agent: *
-Allow: /
+{% if site.dev_site %}Disallow: /
+{% else %}Allow: /
 
 Sitemap: {{ site.url }}/sitemap.xml
+{% endif %}

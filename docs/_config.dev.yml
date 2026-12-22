@@ -1,0 +1,31 @@
+# Overrides for the dev site at dev.discordlogger.godtiergamers.xyz, which
+# Cloudflare Pages builds from the `dev` branch.
+#
+# Applied ON TOP of _config.yml, never instead of it:
+#
+#   bundle exec jekyll build --config _config.yml,_config.dev.yml
+#
+# GitHub Pages builds the live site from `main` with _config.yml alone and never
+# reads this file, so nothing here can affect production.
+
+# Without this, every canonical link, Open Graph tag and sitemap entry on the
+# dev site would point at the live site -- so a search engine that reached a dev
+# page would be told the real URL is the production one, and the two sites would
+# compete for the same listings.
+url: "https://dev.discordlogger.godtiergamers.xyz"
+
+# Analytics off. Traffic here is the maintainer reloading pages; counting it on
+# the live property would quietly poison every figure, and a consent banner on a
+# site with an audience of one is theatre. Empty means off completely -- no
+# script, no cookies, no banner.
+google_analytics: ""
+
+# Read by robots.txt and by the `include` below. Anything that should differ on
+# the dev site hangs off this one flag.
+dev_site: true
+
+# Jekyll ignores files whose names begin with an underscore, so the Cloudflare
+# Pages headers file has to be named explicitly to reach the output. Declared
+# only here, so the live build can never emit it.
+include:
+  - _headers
