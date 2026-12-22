@@ -24,12 +24,38 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      # Who opens the Release PR decides whether its checks run on their own.
+      #
+      # Opened with the built-in GITHUB_TOKEN, the PR's CI and lint runs land as
+      # action_required and wait for somebody to press Approve and run -- every time
+      # the PR is rebuilt, which is every push to dev. That happened four times in one
+      # day. A token from a GitHub App is a different actor, so its pull request
+      # triggers workflows the ordinary way and the gate goes away.
+      #
+      # The app id is a variable rather than a secret on purpose: it is not sensitive,
+      # and `vars` can be read in an `if` while `secrets` cannot -- which is what lets
+      # this stay optional.
+      - name: Mint a token for the release app
+        id: app-token
+        if: ${{ vars.RELEASE_APP_ID != '' }}
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
       - uses: googleapis/release-please-action@v5
         id: release
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           target-branch: dev
+          # Falls back to GITHUB_TOKEN when the app is not configured. A skipped step
+          # yields an empty output, and `||` takes the first non-empty value, so this
+          # is merge-safe before the app exists: releases keep working exactly as they
+          # did, still behind the approval click, and start running unattended the
+          # moment RELEASE_APP_ID is set. Without the fallback, merging this would stop
+          # the Release PR being opened at all.
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
 
       # Release-As is absolute, not a minimum. A footer saying 2.6.1 wins even when
       # the commits already justify 2.7.0 -- which happened: the Release PR sat at
