@@ -66,7 +66,19 @@ public final class Status implements Subcommand {
                 final String wait = h.waitMs() > 0
                         ? ChatColor.YELLOW + "  rate-limited for " + (h.waitMs() / 1000) + "s"
                         : "";
-                line(sender, "    " + ChatColor.GRAY + h.id() + ": " + queued + wait);
+                // A deleted webhook is the single most common fault in the live
+                // metrics, so it gets said plainly here rather than being inferred
+                // from an empty queue that never moves.
+                if (h.gone()) {
+                    line(sender, "    " + ChatColor.GRAY + h.id() + ": " + ChatColor.RED
+                            + "deleted in Discord — nothing is being sent here");
+                    line(sender, "      " + ChatColor.GRAY + "set a new URL with "
+                            + ChatColor.WHITE + "/discordlogger webhook <url>"
+                            + ChatColor.GRAY + ", then " + ChatColor.WHITE
+                            + "/discordlogger reload");
+                } else {
+                    line(sender, "    " + ChatColor.GRAY + h.id() + ": " + queued + wait);
+                }
             }
         }
 

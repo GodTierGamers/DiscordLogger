@@ -154,6 +154,22 @@ public final class WebhookQueue {
          */
         volatile boolean retired = false;
 
+        /**
+         * Set when Discord has answered 404: this webhook does not exist any more.
+         *
+         * <p>Distinct from {@link #retired}, and the difference is the whole point.
+         * Retired means the config stopped routing here, so the backlog is still
+         * worth delivering. Gone means there is nothing on the other end: the backlog
+         * is discarded, and nothing new is queued.
+         *
+         * <p>A 404 is permanent. Before this flag existed the plugin alerted, logged,
+         * and then sent the next event to the same dead URL -- which is why deleted
+         * webhooks accounted for 9,417 of 9,421 send failures in the live metrics,
+         * around 280 every half hour, all day. The failure was reported perfectly and
+         * repeated forever.
+         */
+        volatile boolean gone = false;
+
         Destination(String url) {
             this.url = url;
             this.worker = new Thread(() -> runLoop(this), "DiscordLogger-Webhook-" + shortId(url));
@@ -180,12 +196,23 @@ public final class WebhookQueue {
         private final int queued;
         private final int capacity;
         private final long waitMs;
+        private final boolean gone;
 
         public Health(String id, int queued, int capacity, long waitMs) {
+            this(id, queued, capacity, waitMs, false);
+        }
+
+        public Health(String id, int queued, int capacity, long waitMs, boolean gone) {
             this.id = id;
             this.queued = queued;
             this.capacity = capacity;
             this.waitMs = waitMs;
+            this.gone = gone;
+        }
+
+        /** Whether Discord has said this webhook no longer exists. */
+        public boolean gone() {
+            return gone;
         }
 
         public String id() { return id; }
@@ -209,8 +236,11 @@ public final class WebhookQueue {
             // A retired destination is finishing its backlog and then going away.
             // Listing it would show an admin a webhook the config no longer mentions.
             if (d.retired) continue;
+            // A gone destination IS listed, unlike a retired one. The config still
+            // routes here, so an admin looking at status needs to see that the route
+            // is dead -- that is the whole problem this reporting exists for.
             out.add(new Health(shortId(d.url), d.queue.size(), CAPACITY,
-                    Math.max(0L, d.nextSendAt - now)));
+                    Math.max(0L, d.nextSendAt - now), d.gone));
         }
         out.sort(Comparator.comparing(Health::id));
         return out;
@@ -233,10 +263,45 @@ public final class WebhookQueue {
      * idle thread is a small cost; silently stopping delivery to a live webhook is not.
      */
     public static void retainOnly(Set<String> live) {
+        // Forget what was written off, whatever the live set turns out to be. A reload
+        // is the admin saying they have had a look, so the URL gets another attempt --
+        // one 404 and it is written off again, which is one failure rather than one per
+        // event. Done before the null guard: an unreadable config is no reason to keep
+        // suppressing.
+        forgetGone();
         if (live == null) return;
         for (Map.Entry<String, Destination> e : DESTINATIONS.entrySet()) {
             if (!shouldKeep(e.getKey(), live)) e.getValue().retired = true;
         }
+    }
+
+    /**
+     * Drop every destination Discord said was deleted, so the next send retries it.
+     *
+     * <p>Removed outright rather than un-flagged: {@code offer} recreates a destination
+     * on demand, so this costs one object and keeps the "gone" state immutable for as
+     * long as it lasts, which is easier to reason about than a flag that flips back.
+     */
+    static void forgetGone() {
+        for (Map.Entry<String, Destination> e : DESTINATIONS.entrySet()) {
+            if (e.getValue().gone) DESTINATIONS.remove(e.getKey(), e.getValue());
+        }
+    }
+
+    /**
+     * Whether a response means this webhook is gone for good rather than unwell.
+     *
+     * <p>Only 404. The mistake that matters here is the inverse of the one being
+     * fixed: writing off a <em>live</em> webhook because of a rate limit, a Discord
+     * outage or a dropped connection would silence logging that was working, and
+     * nothing short of a reload would bring it back. A 429 is a wait, a 5xx is a bad
+     * few minutes, status 0 is the network -- none of them say the destination has
+     * stopped existing, and all of them already have their own handling above.
+     *
+     * <p>Split out so both directions can be tested without a server.
+     */
+    static boolean isPermanentlyGone(int status) {
+        return status == 404;
     }
 
     /** Whether a destination is still routed to. Split out so it can be tested. */
@@ -285,6 +350,14 @@ public final class WebhookQueue {
         if (url == null || Strings.isBlank(url) || payload.body == null) return;
 
         final Destination dest = DESTINATIONS.computeIfAbsent(url, Destination::new);
+
+        // Nothing is on the other end, so this is not a send worth attempting. Counted
+        // apart from failures: suppressing is the plugin behaving, and a reload or a
+        // restart is what gives the URL another chance.
+        if (dest.gone) {
+            Counters.suppressed();
+            return;
+        }
 
         if (!dest.queue.offer(payload)) {
             Counters.dropped();
@@ -347,6 +420,23 @@ public final class WebhookQueue {
             // from retainOnly would strand a backlog with no worker to send it.
             // computeIfAbsent means a URL used again simply gets a fresh destination.
             if (dest.retired) DESTINATIONS.remove(dest.url, dest);
+
+            // A webhook Discord has deleted gets the opposite treatment to a retired
+            // one: its backlog is thrown away rather than delivered, because there is
+            // nothing to deliver it to. It stays in DESTINATIONS so offer() can keep
+            // finding it and suppressing, and so status can still report it; a reload
+            // is what removes it and gives the URL another chance.
+            if (dest.gone) {
+                int discarded = 0;
+                while (dest.queue.poll() != null) discarded++;
+                if (discarded > 0) {
+                    Counters.suppressed(discarded);
+                    log().warning("[DiscordWebhook] Discarded " + discarded + " queued"
+                            + " message(s) for webhook ..." + shortId(dest.url)
+                            + " — it no longer exists, so they have nowhere to go.");
+                }
+                return;
+            }
 
             // A retired destination behaves exactly like a shutting-down one: deliver
             // the backlog, then stop.
@@ -508,8 +598,12 @@ public final class WebhookQueue {
             }
 
             Counters.failed();
-            if (res.status() == 404) {
+            if (isPermanentlyGone(res.status())) {
                 Counters.notFound();
+                // Stop sending here. A 404 is Discord saying the webhook is deleted,
+                // which no amount of retrying or waiting changes, so every later event
+                // would repeat this exactly -- and did, 9,417 times.
+                dest.gone = true;  // see isPermanentlyGone
                 // The failure that dominates the live metrics, and the one console has
                 // demonstrably failed to surface.
                 OpAlert.deadWebhook("..." + shortId(dest.url));
