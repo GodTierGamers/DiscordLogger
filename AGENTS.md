@@ -545,6 +545,7 @@ The one deliberate `false` is `log.player.death.show_coords`, which ships `false
 Jekyll site (GitHub Pages gem stack) at `discordlogger.godtiergamers.xyz` (CNAME present). Pages use `_layouts/default.html` via `_config.yml` defaults; nav in `_data/nav.yml`. **Deploys from `main`** — docs changes go live on merge, independent of plugin releases.
 
 - **Local dev:** `cd docs && bundle install && bundle exec jekyll serve --livereload --watch` (`docs/test.sh` does the same). `docs/_site/` is gitignored build output — never edit, never trust.
+- **`docs/assets/css/style.scss` is empty on purpose — do not delete it.** `github-pages` applies `jekyll-theme-primer` as the default theme (the config names none), and that theme's `assets/css/style.scss` imports Primer's SCSS, which `sass 3.7.4` rejects whenever Ruby's default external encoding is US-ASCII — i.e. any container with a `C` locale. Nothing loads it; the real stylesheet is `assets/theme.css`. A site file beats the theme's copy of the same path, so the empty override drops the import. GitHub Pages builds under UTF-8 and never showed this; the Cloudflare Pages build for the dev site failed on it immediately.
 - The plugin hot-links icons from the site (`/assets/icons/…`) — the site being up is a runtime dependency of embeds. The banner is self-hosted at `/assets/DiscordLogger-Banner.webp` (compressed; no external image host).
 
 ### Embed icons
