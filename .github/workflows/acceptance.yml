@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       versions:
-        description: "Which versions to run (all, or one of 1.8 / 1.12.2 / 1.16.5 / 26.3)"
+        description: "Which versions to run: all, or one of 1.8 / 1.8.8 / 1.12.2 / 1.16.5 / 26.3 / 26.4.1"
         required: false
         default: all
   schedule:
@@ -29,6 +29,14 @@ concurrency:
 jobs:
   sweep:
     name: ${{ matrix.mc }}
+    # The versions input used to be declared and never read, so every dispatch ran the
+    # whole matrix whatever was asked for -- including the one-version runs people
+    # dispatch to check a single floor. A matrix cannot be filtered in place, so the
+    # selection happens here; an unpicked version reports as skipped rather than absent.
+    if: >-
+      github.event_name != 'workflow_dispatch'
+      || inputs.versions == 'all'
+      || inputs.versions == matrix.mc
     runs-on: ubuntu-latest
     # Boots several servers and, for 1.8, compiles Spigot from source.
     timeout-minutes: 150
@@ -55,6 +63,11 @@ jobs:
             server_java: "16"
             source: paper
           - mc: "26.3"
+            server_java: "25"
+            source: paper
+          # The newest release the listings advertise. Same JDK floor as 26.3
+          # (Paper asks for 25 on both), so this costs a runner, not a new setup.
+          - mc: "26.4.1"
             server_java: "25"
             source: paper
 
