@@ -81,6 +81,18 @@ public final class Doctor implements Subcommand {
 
         out.addAll(riskyCommandFindings(ignored, only));
 
+        // Asked of the queue rather than of the config, because this is not a
+        // misconfiguration: the URL is well-formed and was working. Discord deleted the
+        // other end, and nothing in config.yml can show that.
+        for (com.discordlogger.webhook.WebhookQueue.Health h
+                : com.discordlogger.webhook.WebhookQueue.health()) {
+            if (h.gone()) {
+                out.add("The webhook ending " + h.id() + " has been deleted in Discord, so "
+                        + "nothing is being logged there. Set a new URL with "
+                        + "/discordlogger webhook <url> and reload.");
+            }
+        }
+
         final int enabled = countEnabled(plugin);
         if (enabled == 0) {
             out.add("Every event under log.* is disabled, so the plugin has nothing to send. "

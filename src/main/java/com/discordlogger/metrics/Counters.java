@@ -39,6 +39,16 @@ public final class Counters {
     private static final AtomicLong RATE_LIMITED = new AtomicLong();
     private static final AtomicLong NOT_FOUND = new AtomicLong();
 
+    /**
+     * Messages not even attempted, because the destination is known to be gone.
+     *
+     * <p>Separate from {@link #FAILED} deliberately. A suppressed message is the
+     * plugin working correctly, and counting it as a failure would keep the failure
+     * chart pinned at the number that prompted this: one dead webhook used to
+     * report a failure per event, forever.
+     */
+    private static final AtomicLong SUPPRESSED = new AtomicLong();
+
     /** Commands used at least once since the last report — presence, never a tally. */
     private static final Set<String> COMMANDS_USED =
             Collections.synchronizedSet(new LinkedHashSet<>());
@@ -60,6 +70,8 @@ public final class Counters {
     public static void dropped()     { DROPPED.incrementAndGet(); }
     public static void rateLimited() { RATE_LIMITED.incrementAndGet(); }
     public static void notFound()    { NOT_FOUND.incrementAndGet(); }
+    public static void suppressed()  { SUPPRESSED.incrementAndGet(); }
+    public static void suppressed(int n) { if (n > 0) SUPPRESSED.addAndGet(n); }
 
     /** Record that a subcommand ran. The invoker is never recorded. */
     public static void commandUsed(String name) {
@@ -72,6 +84,7 @@ public final class Counters {
     static Integer takeDroppedInt()     { return clamp(DROPPED.getAndSet(0)); }
     static Integer takeRateLimitedInt() { return clamp(RATE_LIMITED.getAndSet(0)); }
     static Integer takeNotFoundInt()    { return clamp(NOT_FOUND.getAndSet(0)); }
+    static Integer takeSuppressedInt()  { return clamp(SUPPRESSED.getAndSet(0)); }
 
     static int clamp(long v) {
         return v > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) Math.max(0, v);
