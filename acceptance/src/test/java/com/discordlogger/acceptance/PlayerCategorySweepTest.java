@@ -43,11 +43,35 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 @TestMethodOrder(MethodOrderer.MethodName.class)
 class PlayerCategorySweepTest {
 
-    /** An event the driver can fire, and how to recognise what it produces. */
-    private record Category(String name, String driverCommand, String marker) {}
+    /**
+     * An event the driver can fire, and how to recognise what it produces.
+     *
+     * @param primes config edits applied before every case for this category, as
+     *               {@code key=value}. These exist because two events can fire on one
+     *               action: a join produces both {@code player.join} and, for a player
+     *               the server has not seen, {@code player.first_join}. Each needs the
+     *               other switched off to be read on its own, and setting it per case
+     *               rather than once keeps the cases independent of the order they run
+     *               in -- which they are not, since JUnit groups them by method name.
+     */
+    private record Category(String name, String driverCommand, String marker,
+                            List<String> primes) {
+        Category(String name, String driverCommand, String marker) {
+            this(name, driverCommand, marker, List.of());
+        }
+    }
+
+    /** Applies a category's primes. Called by every case, before the reload. */
+    private void prime(Category c) throws Exception {
+        for (String p : c.primes()) {
+            final String[] kv = p.split("=", 2);
+            server.editConfig(kv[0], kv[1]);
+        }
+    }
 
     private static final List<Category> CATEGORIES = List.of(
-            new Category("join",        "join",        "Join"),
+            new Category("join",        "join",        "Join",
+                    List.of("log.player.first_join.enabled=false")),
             new Category("quit",        "quit",        "Quit"),
             new Category("chat",        "chat hello",  "Chat"),
             new Category("gamemode",    "gamemode",    "Gamemode"),
@@ -57,7 +81,26 @@ class PlayerCategorySweepTest {
             // advancements, and the plugin correctly reports an achievement there under
             // the same setting. Matching the newer word made 1.8.8 report the category
             // as sending nothing when it had sent exactly what it should.
-            new Category("advancement", "advancement adventure", "Unlocked"));
+            new Category("advancement", "advancement adventure", "Unlocked"),
+
+            // The v13 events. Each is driven by a command the acceptance driver gained
+            // for it; before that none of them had ever been fired here, so their
+            // settings shipped on the strength of the code reading correctly.
+            //
+            // join and first_join switch each other off. One join fires both, by design
+            // -- the shipped config says the first-join message comes "as well as" the
+            // normal one -- and "First Join" contains "Join", so whichever is left on
+            // can be captured as the other's result. That is not hypothetical: it
+            // reported join as sending while switched off, as using the wrong colour and
+            // as ignoring its own webhook, for three releases.
+            new Category("first_join", "join", "First Join",
+                    List.of("log.player.join.enabled=false")),
+            new Category("sign",       "sign",      "Sign Written"),
+            new Category("book",       "book",      "Book Signed"),
+            // Ships off, because a bucket is emptied constantly and the few that matter
+            // are lost among them. The cases that need it on say so themselves.
+            new Category("bucket",     "bucket lava", "Bucket Emptied"),
+            new Category("item_frame", "itemframe", "Item Frame Broken"));
 
     private static FakeDiscord discord;
     private static MinecraftServer server;
@@ -131,6 +174,7 @@ class PlayerCategorySweepTest {
                         + "driven on " + Sweeps.version());
         final String key = "log.player." + c.name() + ".enabled";
         server.editConfig(key, "true");
+        prime(c);
         Sweeps.reload(server);
         Sweeps.quiesce(discord, 2000);
         server.command("dldriver " + c.driverCommand());
@@ -150,6 +194,7 @@ class PlayerCategorySweepTest {
                         + "driven on " + Sweeps.version());
         final String key = "log.player." + c.name() + ".enabled";
         server.editConfig(key, "false");
+        prime(c);
         Sweeps.reload(server);
         Sweeps.quiesce(discord, 2000);
         server.command("dldriver " + c.driverCommand());
@@ -176,6 +221,7 @@ class PlayerCategorySweepTest {
         server.editConfig("log.player." + c.name() + ".enabled", "true");
         final String hex = "AB12CD";
         server.editConfig(key, "\"#" + hex + "\"");
+        prime(c);
         Sweeps.reload(server);
         Sweeps.quiesce(discord, 2000);
         server.command("dldriver " + c.driverCommand());
@@ -191,6 +237,66 @@ class PlayerCategorySweepTest {
                 captured, Sweeps.errorsSince(server), Sweeps.serverContext(server)));
     }
 
+    /**
+     * The two liquids a bucket reports, each switchable on its own.
+     *
+     * <p>Driven as a silence: switching the liquid off and seeing the message anyway is
+     * the failure that matters, and it is the half a sweep that only ever turns things
+     * on can never see.
+     */
+    @org.junit.jupiter.api.Test
+    @DisplayName("bucket liquids")
+    void bucketLiquidsSwitchSeparately() throws Exception {
+        org.junit.jupiter.api.Assumptions.assumeTrue(playerEventsSupported,
+                "no fake player on " + Sweeps.version());
+        server.editConfig("log.player.bucket.enabled", "true");
+        for (String liquid : new String[]{"lava", "water"}) {
+            final String key = "log.player.bucket." + liquid;
+            server.editConfig(key, "false");
+            Sweeps.reload(server);
+            Sweeps.quiesce(discord, 2000);
+            server.command("dldriver bucket " + liquid);
+            RESULTS.add(Grader.grade(new Grader.Expectation(key, false, null),
+                    Sweeps.captureMatching(discord, "Bucket Emptied", 8),
+                    Sweeps.errorsSince(server)));
+            server.editConfig(key, "true");
+        }
+        server.editConfig("log.player.bucket.enabled", "false");
+    }
+
+    /**
+     * Whether a frame broken by a mob is worth a message.
+     *
+     * <p>With players_only on, a creeper breaking a frame must produce nothing; with it
+     * off, the same break must post. Both directions, because a setting that is only
+     * ever observed in the state it ships in has not been tested.
+     */
+    @org.junit.jupiter.api.Test
+    @DisplayName("item frame players_only")
+    void itemFramePlayersOnly() throws Exception {
+        org.junit.jupiter.api.Assumptions.assumeTrue(playerEventsSupported,
+                "no fake player on " + Sweeps.version());
+        final String key = "log.player.item_frame.players_only";
+        server.editConfig("log.player.item_frame.enabled", "true");
+
+        server.editConfig(key, "true");
+        Sweeps.reload(server);
+        Sweeps.quiesce(discord, 2000);
+        server.command("dldriver itemframe mob");
+        RESULTS.add(Grader.grade(new Grader.Expectation(key, false, null),
+                Sweeps.captureMatching(discord, "Item Frame Broken", 8),
+                Sweeps.errorsSince(server)));
+
+        server.editConfig(key, "false");
+        Sweeps.reload(server);
+        Sweeps.quiesce(discord, 2000);
+        server.command("dldriver itemframe mob");
+        RESULTS.add(Grader.grade(new Grader.Expectation(key, true, null).requiring("embeds"),
+                Sweeps.captureMatching(discord, "Item Frame Broken", 30),
+                Sweeps.errorsSince(server), Sweeps.serverContext(server)));
+        server.editConfig(key, "true");
+    }
+
     @ParameterizedTest(name = "log.player.{0}.webhook routes elsewhere")
     @MethodSource("categories")
     @DisplayName("routing")
@@ -201,6 +307,7 @@ class PlayerCategorySweepTest {
         final String key = "log.player." + c.name() + ".webhook";
         server.editConfig("log.player." + c.name() + ".enabled", "true");
         server.editConfig(key, "\"" + discord.alternateWebhookUrl() + "\"");
+        prime(c);
         Sweeps.reload(server);
         Sweeps.quiesce(discord, 2000);
         server.command("dldriver " + c.driverCommand());

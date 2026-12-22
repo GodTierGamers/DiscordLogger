@@ -60,6 +60,55 @@ final class FakeEntity {
     }
 
     /**
+     * An item frame hanging in the world, without placing one.
+     *
+     * <p>Same reasoning as {@link #of}: placing a real frame needs a loaded chunk, a
+     * wall to hang on and a tick to settle, and DiscordLogger only ever asks a hanging
+     * for its type and where it is. Generated as an {@code ItemFrame} rather than a
+     * bare {@code Hanging} because the event's first parameter is typed {@code Hanging}
+     * and the plugin prints {@code getType()}, so it has to answer ITEM_FRAME.
+     */
+    static Entity hanging(final World world) {
+        final EntityType type;
+        try {
+            type = EntityType.valueOf("ITEM_FRAME");
+        } catch (IllegalArgumentException noSuchType) {
+            return null;
+        }
+        final Location where = new Location(world, 12, 70, 12);
+        final UUID id = UUID.nameUUIDFromBytes("fake-item-frame".getBytes());
+
+        final InvocationHandler handler = new InvocationHandler() {
+            @Override public Object invoke(Object proxy, Method m, Object[] args) {
+                switch (m.getName()) {
+                    case "getType":        return type;
+                    case "getLocation":    return where;
+                    case "getWorld":       return world;
+                    case "getUniqueId":    return id;
+                    case "getName":        return "Item Frame";
+                    case "getCustomName":  return null;
+                    case "isDead":         return Boolean.FALSE;
+                    case "hasMetadata":    return Boolean.FALSE;
+                    case "getMetadata":    return Collections.emptyList();
+                    case "toString":       return "FakeItemFrame";
+                    case "hashCode":       return id.hashCode();
+                    case "equals":         return proxy == (args == null ? null : args[0]);
+                    default:
+                        final Class<?> r = m.getReturnType();
+                        if (!r.isPrimitive()) return null;
+                        if (r == boolean.class) return Boolean.FALSE;
+                        if (r == int.class)     return 0;
+                        if (r == long.class)    return 0L;
+                        if (r == double.class)  return 0.0d;
+                        if (r == float.class)   return 0.0f;
+                        return null;
+                }
+            }
+        };
+        return Fake.build(org.bukkit.entity.ItemFrame.class, handler);
+    }
+
+    /**
      * An arrow, optionally fired by someone.
      *
      * <p>DiscordLogger tells "Shot by X" from a bare "Shot" by asking the projectile

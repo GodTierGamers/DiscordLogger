@@ -92,7 +92,15 @@ Those two need no server and run in under a second. Everything else downloads an
 
 **An event that fires alongside another will be graded as that other one.** Sweeps capture by matching text, so `first_join` — whose title contains the `join` marker, and which the shipped config says fires *as well as* the normal join message — was captured and graded as `log.player.join`, reporting three failures for a setting that worked. `Sweeps.prepare` switches `first_join` off for that reason; a case that wants it turns it back on.
 
-**The driver can fire 19 events, and that is the ceiling on what can be driven**: join, quit, chat, gamemode, death, explosion, advancement, command, teleport and the modifiers (nickname, permission, vanished, killer, bedrock, by-mob, shot-by-player, shot-by-mob, shot, none). Sign, book, bucket, item frame, fire, lag and plugin enable/disable have no driver command, so they are `pending` rather than tested. Adding one means adding a command to `acceptance/driver/`, not just a case.
+**What can be swept is exactly what `acceptance/driver/` can fire.** It builds a real Bukkit event around a generated fake player and puts it through the ordinary event bus, so adding an event to the suite means adding a command there, not just a case. The commands are `join`, `quit`, `chat`, `command`, `teleport`, `gamemode`, `death`, `explosion`, `advancement`, `sign`, `book`, `bucket`, `itemframe`, `fire`, `plugin` and `lag`, plus `fake` for the modifiers a filter asks about (nickname, permission, vanished, killer, bedrock).
+
+Three of those are worth knowing about before you change them:
+
+- **`lag` holds the main thread rather than firing anything.** There is no lag event: the plugin schedules a task for every twenty ticks and measures how late it really ran, so the only honest way to drive it is to make the server genuinely late. Three seconds against a 15 TPS threshold is about 6.7. The warning is rate limited to ten minutes by default, so a sweep driving it more than once has to set `cooldown_minutes` itself — `ServerCategorySweepTest` does, in `bootOnce`.
+- **`plugin` fires against the driver itself.** Disabling a real plugin would end the sweep; the only two present are the one under test and the one doing the testing.
+- **`itemframe` and `explosion` use generated entities**, because placing a real frame or detonating a real creeper needs a loaded chunk and a tick to settle, and the plugin only ever asks them for a type and a location.
+
+**Events are fired through `fireAdapting`, which matches arguments to the constructor by type rather than position.** Bukkit's event signatures move — `EntityExplodeEvent` gained a parameter, `SignChangeEvent` gained a `Side` — and a positional call fails on exactly one version with "no constructor matching", which reads as the plugin being broken there. Offer the arguments and let it place them; where two parameters share a type, offer them in the order the constructor declares them (`HangingBreakByEntityEvent` takes the hanging before the remover, and both are Entities).
 
 
 ```bash
