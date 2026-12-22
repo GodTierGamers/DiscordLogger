@@ -1,0 +1,18 @@
+---
+# Deliberately empty, and it must stay here.
+#
+# `github-pages` applies jekyll-theme-primer as the default theme because
+# _config.yml names none, and that theme ships assets/css/style.scss. Nothing
+# in this site loads it -- the real stylesheet is assets/theme.css, which is
+# what _layouts/default.html links -- but Jekyll still builds it, and Sass 3.7.4
+# refuses the UTF-8 characters inside Primer's typography.scss whenever Ruby's
+# default external encoding is US-ASCII.
+#
+# That is the case in any container with a C locale, which is how the Cloudflare
+# Pages build for the dev site failed, and why a local build needs LC_ALL set.
+# GitHub Pages happens to build under UTF-8, so the live site never showed it.
+#
+# A file in the site wins over the theme's copy of the same path, so this
+# removes the import entirely rather than depending on the environment. It still
+# emits assets/css/style.css, empty, so nothing that linked to it can 404.
+---
