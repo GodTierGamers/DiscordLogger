@@ -144,6 +144,7 @@ public final class Log {
         cm.put("kick",             hex("#FF0000", baseDefaultColor)); // red
         cm.put("op",               hex("#FF0000", baseDefaultColor)); // red
         cm.put("deop",             hex("#FF0000", baseDefaultColor)); // red
+        cm.put("permission",       hex("#E67E22", baseDefaultColor)); // orange
         cm.put("whitelist_toggle", hex("#1ABC9C", baseDefaultColor)); // teal
         cm.put("whitelist",        hex("#16A085", baseDefaultColor)); // dark teal
 

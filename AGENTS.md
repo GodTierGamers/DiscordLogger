@@ -177,7 +177,8 @@ src/main/java/com/discordlogger/
                                         KillCommandTracker (pre-1.20 /kill vs VOID, see Listeners)
   listener/server/                     ServerCommand, Explosion
   listener/moderation/                 Ban, Unban, Kick, Op, Deop, Whitelist,
-                                        PunishmentPlugins (LiteBans et al. bypass the ban list)
+                                        PunishmentPlugins (LiteBans et al. bypass the ban list),
+                                        PermissionChanges (LuckPerms' action log, by reflection)
   listener/custom/CustomCommandLog.java Fires the log.custom.* rules; same filters as every event
 src/test/java/com/discordlogger/       JUnit 5; 48 classes, 373 tests — see Build & test
 docs/                                  Jekyll website (GitHub Pages, deploys from main)
@@ -518,6 +519,14 @@ The events that forced this are the ones whose content is typed by the person be
 - `@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)` on almost everything (exceptions: `PlayerChat`, `PlayerCommand` use default priority).
 - Player text → `Names.display(player, plugin)` + `Log.mdEscape(...)`; player embeds get `Log.playerAvatarUrl(uuid)` thumbnails; server events use `Icons.SERVER`, the hosted command block.
 - **Moderation listeners are command sniffers, not API hooks:** they watch `PlayerCommandPreprocessEvent` + `ServerCommandEvent`, parse the raw command, gate on vanilla/Bukkit/Essentials permission nodes (console always allowed), then **verify the state actually changed on the next tick** before logging — *except where a punishment plugin owns bans*. LiteBans, LibertyBans, AdvancedBan, BanManager and CMI keep their own databases and never write to Bukkit's ban list, so that check could only ever be false there and 4 of 25 reporting servers were getting no moderation logging at all. `PunishmentPlugins.installed()` skips the verification on those servers and logs on the command; the permission gate still applies. The trade is an occasional over-report instead of silent total omission, and `PunishmentPlugins.isBanned` now consults `BanList.Type.IP` too, since `/ban-ip` was unlogged everywhere. `Kick` is two-phase (intent map keyed by target UUID → confirmed by `PlayerKickEvent`, stale entries cleaned after 2 ticks).
+
+  **`PermissionChanges` is the one moderation listener that is not a command sniffer, and deliberately so.** It reads LuckPerms' **action log** (`LogPublishEvent` → `Action`) through reflection instead of watching commands, because the thing admins actually use is the **web editor**, which never runs a command on the server at all — nor does the API, nor a change made on another server sharing the database. A sniffer misses all three while still logging `/lp user …`, so it looks like it works. The config had suggested exactly that as a `log.custom` rule for years; that example has been replaced, since the rule could not see those paths and could only report what was typed, not what changed.
+
+  **`Action` was chosen over the node events for one reason: it names the actor.** `NodeAddEvent` and friends carry `getTarget()` and the node but no source, so a permission log built on them cannot say who made the change — the more useful half of the question. `Action` carries source, target (with `Target.Type` USER/GROUP/TRACK) and LuckPerms' own one-line description, which is already an audit record for every mutation whatever its origin.
+
+  **Nothing in `handle` may throw.** It runs inside LuckPerms' own dispatch, so an escaping exception breaks somebody's permission change — a far worse outcome than a missing log line. The whole body is wrapped in `catch (Throwable)` and `PermissionChangesTest` pins that. Every reflective lookup is resolved once in `subscribe()`, not per event, because a bulk web-editor apply arrives as a burst.
+
+  **The class names are `Compat`-style constants so a test can assert their shape.** `Action.Source`/`Action.Target` are nested interfaces, so `Class.forName` needs `Action$Source` — written with a dot it throws, the feature falls into the one-line warning branch, and an admin has LuckPerms installed and no logging. `Compat.LUCKPERMS_PROVIDER` lives beside the notice that reports LuckPerms' absence precisely so the gate and the message cannot drift. `LuckPerms` is in `plugin.yml`'s `softdepend` for the same classloader reason Floodgate is.
 - Notable: `PlayerJoin` delays 2 ticks for nickname plugins; `PlayerQuit` defers cache eviction 1 tick; `PlayerChat` uses Paper `AsyncChatEvent` + Adventure serializer (why Paper API is required); `PlayerAdvancement` skips `recipes/*` and `*/root`; `PlayerDeath` builds Geyser-friendly messages from damage context; `Explosion` handles entity+block explosions with CDN icons and a 20-block nearby-player list; `ServerStart`/`ServerStop` are static handlers called by `EventRegistry`, not listeners.
 - **`KillCommandTracker` is a version-gated workaround, not a feature.** `DamageCause.KILL` arrived in 1.20; before it, the server reports `/kill` as `VOID`, so a command death read as "Fell into the void". It watches the command and lets `PlayerDeath` correlate a `VOID` death against it within 250ms. `ACTIVE` is `false` wherever `KILL` exists — running correlation where the real information is available could only turn a correct answer into a guess. Keep it that way; the parsing (`targetOf`) is unit-tested precisely because the awkward cases are textual (`/minecraft:kill`, `/killall`, selectors, leading whitespace).
 
@@ -556,7 +565,7 @@ log.<group>.<event>.<extra>           # per-event sub-options, see `extras`
 log.player.{join,quit,chat,command,death,advancement,teleport,gamemode}
 log.server.{command,start,stop,explosion}
 log.server.explosion.history.{enabled,expiry_time,show_tip}   # added in v12
-log.moderation.{ban,unban,kick,op,deop,whitelist_toggle,whitelist_edit}
+log.moderation.{ban,unban,kick,op,deop,permission,whitelist_toggle,whitelist_edit}
 filters.<15 keys>                     # see Log filtering
 ```
 
@@ -942,6 +951,12 @@ Renders straight from the releases API. Nightly builds (tag matches `-BETA.N`) g
 - Escape user-visible strings via `Log.mdEscape`; prefer structured `Log.Field` embeds for multi-datum events.
 
 ## Things NOT in this repo (avoid confusion)
+
+- **No bot, no gateway connection, and no Discord → Minecraft direction. This one is permanent — do not propose it again.** DiscordLogger logs *out*; it never acts *in*. Relaying Discord chat into the server, running Minecraft commands from Discord, or reacting to anything happening in Discord are all out of scope forever, not "someday". **That is what DiscordSRV is for**, it does it well, and the two plugins sit happily on the same server precisely because this one stays on its side of the line.
+
+  The architecture follows from the decision rather than the other way round: webhooks are one-way, so the plugin holds no token, keeps no socket open, and cannot be knocked offline by Discord's gateway. `DiscordWebhook` posts and forgets, and the worst failure available to it is a message that does not arrive. Adding a bot would mean a stored credential, a persistent connection, a new dependency, and a class of outage that currently cannot happen — in exchange for duplicating a plugin many of these servers already run.
+
+  **Anything phrased as "while we're connected to Discord anyway, we could also…" is this feature in disguise.** Reading reactions, fetching channel history, resolving Discord usernames, confirming a webhook by reading the channel back — all of it needs the thing that is not there. The answer is no.
 
 - **No linter/formatter config (Java).** There *is* a test suite — JUnit 5 under `src/test/`, gating CI. Any doc claiming otherwise is stale.
 - **No `generator.config.js`** — the old `DL_VERSIONS`/`DL_CONFIGS`/`DL_TEST_EMBED` globals are gone, replaced by `registry.json` plus per-bundle payloads.
