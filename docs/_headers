@@ -1,0 +1,11 @@
+# Cloudflare Pages reads this from the build output root. It ships ONLY on the
+# dev site -- docs/_config.dev.yml names it in `include:`, and Jekyll otherwise
+# skips files starting with an underscore, so the live GitHub Pages build never
+# produces it.
+#
+# robots.txt asks a crawler not to fetch; it does not stop a page being indexed
+# from someone else's link. X-Robots-Tag is the header that actually says "do
+# not index this", which matters here because the dev site is a near-duplicate
+# of the live one and duplicate content is the thing search engines punish.
+/*
+  X-Robots-Tag: noindex, nofollow
