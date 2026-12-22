@@ -643,17 +643,48 @@ public final class DriverPlugin extends JavaPlugin {
      * offered gets a harmless default; for an enum that is its first constant rather
      * than null, because these constructors reject null far more often than they reject
      * an unexpected value.
+     *
+     * <p><strong>The constructor is chosen by how much of what was offered it actually
+     * takes</strong>, not by how few parameters it has. Paper 1.16.5 declares two
+     * three-argument SignChangeEvents -- one taking {@code String[]} and one taking
+     * Paper's own {@code List<Component>} -- and with the counts equal the winner was
+     * whichever {@code getConstructors()} happened to return first. It returned the
+     * Component one, the lines fell through to the empty-list default, and the plugin
+     * was handed a sign with no text on it. It said nothing, correctly, and seven cases
+     * were graded as the plugin ignoring them.
+     *
+     * <p>That failed on exactly one of five versions, passed on the other four by luck
+     * of reflection ordering, and reported nothing anywhere: the event was built and
+     * fired, so there was no error to see. Counting what a constructor consumes makes
+     * the overload that carries the data win on merit instead.
      */
     private void fireAdapting(String eventClass, Object... offered) throws Exception {
         final Class<?> type = Class.forName(eventClass);
         Constructor<?> best = null;
+        int bestTaken = -1;
         final List<String> tried = new ArrayList<>();
         for (Constructor<?> c : type.getConstructors()) {
             tried.add(Arrays.toString(c.getParameterTypes()));
-            if (best == null || c.getParameterCount() < best.getParameterCount()) best = c;
+            final int taken = wouldTake(c, offered);
+            final boolean better = best == null
+                    || taken > bestTaken
+                    || (taken == bestTaken
+                            && c.getParameterCount() < best.getParameterCount());
+            if (better) {
+                best = c;
+                bestTaken = taken;
+            }
         }
         if (best == null) {
             throw new NoSuchMethodException(eventClass + " has no public constructor");
+        }
+        // Firing an event built entirely from defaults is not a test of anything, and
+        // it is indistinguishable from a pass when the plugin's listener declines to
+        // report the nothing it was given.
+        if (offered.length > 0 && bestTaken == 0) {
+            throw new NoSuchMethodException(eventClass + " has no constructor that takes "
+                    + "anything offered (" + Arrays.toString(offered) + "); this version "
+                    + "declares " + tried);
         }
 
         final Class<?>[] params = best.getParameterTypes();
@@ -668,6 +699,19 @@ public final class DriverPlugin extends JavaPlugin {
             throw new IllegalStateException(eventClass + " would not construct with "
                     + Arrays.toString(params) + "; this version offers " + tried, t);
         }
+    }
+
+    /** How many of the offered arguments this constructor would actually consume. */
+    private static int wouldTake(Constructor<?> c, Object[] offered) {
+        final boolean[] used = new boolean[offered.length];
+        for (Class<?> p : c.getParameterTypes()) {
+            pick(p, offered, used);
+        }
+        int taken = 0;
+        for (boolean b : used) {
+            if (b) taken++;
+        }
+        return taken;
     }
 
     /** The first unused argument this parameter will accept, or a harmless default. */
