@@ -71,6 +71,29 @@ They are concentrated where a silent failure is most expensive rather than sprea
 
 `ConfigMigrator` is the highest-risk code in the repo — it runs exactly once on every existing install, and a mistake destroys settings the user cannot get back. That is what most of the suite covers.
 
+### The acceptance suite (`acceptance/`, nightly, not a PR gate)
+
+A second Maven project, not a module of the plugin's. It boots **real Minecraft servers** (1.8, 1.8.8, 1.12.2, 1.16.5, 26.3), installs the shipped JAR beside a driver plugin that fires events on command, points the webhook at a fake Discord in-process, and asserts what actually arrives. `acceptance.yml` runs it nightly and on demand; `ci.yml` does not, because it takes around half an hour a version.
+
+**Its tests are skipped unless you ask for them.** The pom activates a `default-skip` profile on `!skipTests`, so a plain `mvn test` in `acceptance/` runs nothing and still prints BUILD SUCCESS. Use `-DskipTests=false`, or you will conclude a broken suite is fine:
+
+```bash
+cd acceptance && mvn -B -ntp test -DskipTests=false -Dtest='LangCoverageTest,ConfigCoverageTest'
+```
+
+Those two need no server and run in under a second. Everything else downloads and boots a server.
+
+**Nothing fails a pull request when this breaks**, which is the trap: it failed every night for 41 days, on all five versions, while CI stayed green and nobody was told. If you change an event, a default or a lang line, check the latest nightly run rather than assuming green CI means green.
+
+**Two ways a perfectly good plugin change breaks it**, both of which did:
+
+- **A new event or setting fails the coverage guard.** `ConfigCoverageTest` and `LangCoverageTest` demand that *every* key in `config.yml` and `lang.yml` is either driven by a case or listed in `acceptance/src/test/resources/baseline/{config,lang}-coverage.json` with a `pending` reason. That is deliberate — it makes "is this tested?" answerable — but it means **shipping an event is not done until its keys are in those files**. v13's eight new events left 33 config keys and 36 lang lines unaccounted for.
+- **Flipping a default to `false` breaks any sweep that relied on it.** `PlainTextSweepTest` drives events against the shipped config, so when `log.server.explosion.enabled` started shipping off, it read the plugin's correct silence as plain text being broken. A sweep that drives an off-by-default event must switch it on itself.
+
+**An event that fires alongside another will be graded as that other one.** Sweeps capture by matching text, so `first_join` — whose title contains the `join` marker, and which the shipped config says fires *as well as* the normal join message — was captured and graded as `log.player.join`, reporting three failures for a setting that worked. `Sweeps.prepare` switches `first_join` off for that reason; a case that wants it turns it back on.
+
+**The driver can fire 19 events, and that is the ceiling on what can be driven**: join, quit, chat, gamemode, death, explosion, advancement, command, teleport and the modifiers (nickname, permission, vanished, killer, bedrock, by-mob, shot-by-player, shot-by-mob, shot, none). Sign, book, bucket, item frame, fire, lag and plugin enable/disable have no driver command, so they are `pending` rather than tested. Adding one means adding a command to `acceptance/driver/`, not just a case.
+
 
 ```bash
 mvn -B -ntp clean package     # compile + shade → target/discordlogger-<version>.jar
@@ -168,10 +191,12 @@ worker/                                Cloudflare Worker: exchanges the OAuth co
   lint-pr.yml                          Enforces Conventional Commit PR titles
   release-please.yml                   Rolling prepare-release PR on dev (no tag, no release)
   release.yml                          Ships on push to main: tag + Release + JAR + listings
-  nightly.yml                          Cron + manual nightly beta builds from main
-  sync-versions.yml                    Runs sync-versions.py on any push to main touching pom.xml
+  nightly.yml                          Cron + manual nightly beta builds from dev
+  sync-versions.yml                    Runs sync-versions.py on a push to dev or main touching pom.xml
   check-listing-credentials.yml        Weekly --check-auth so a dead Modrinth PAT fails a cron, not a release
   poll-metrics.yml                     bStats pie snapshots (:15/:45, best-effort) -> metrics-data
+  acceptance.yml                       Nightly: the real JAR on real servers, 1.8 - 26.3. NOT a PR gate
+  deploy-worker.yml                    Deploys worker/ to Cloudflare, only from a worker-v* tag
 .github/dependabot.yml                 Weekly maven/github-actions/bundler dependency PRs (paper-api ignored)
 ```
 
