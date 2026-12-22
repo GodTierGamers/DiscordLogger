@@ -890,6 +890,12 @@ Renders straight from the releases API. Nightly builds (tag matches `-BETA.N`) g
 
 ## Things NOT in this repo (avoid confusion)
 
+- **No bot, no gateway connection, and no Discord → Minecraft direction. This one is permanent — do not propose it again.** DiscordLogger logs *out*; it never acts *in*. Relaying Discord chat into the server, running Minecraft commands from Discord, or reacting to anything happening in Discord are all out of scope forever, not "someday". **That is what DiscordSRV is for**, it does it well, and the two plugins sit happily on the same server precisely because this one stays on its side of the line.
+
+  The architecture follows from the decision rather than the other way round: webhooks are one-way, so the plugin holds no token, keeps no socket open, and cannot be knocked offline by Discord's gateway. `DiscordWebhook` posts and forgets, and the worst failure available to it is a message that does not arrive. Adding a bot would mean a stored credential, a persistent connection, a new dependency, and a class of outage that currently cannot happen — in exchange for duplicating a plugin many of these servers already run.
+
+  **Anything phrased as "while we're connected to Discord anyway, we could also…" is this feature in disguise.** Reading reactions, fetching channel history, resolving Discord usernames, confirming a webhook by reading the channel back — all of it needs the thing that is not there. The answer is no.
+
 - **No linter/formatter config (Java).** There *is* a test suite — JUnit 5 under `src/test/`, gating CI. Any doc claiming otherwise is stale.
 - **No `generator.config.js`** — the old `DL_VERSIONS`/`DL_CONFIGS`/`DL_TEST_EMBED` globals are gone, replaced by `registry.json` plus per-bundle payloads.
 - **No committed AI/editor tooling config.** `CLAUDE.md`, `.claude/`, `.cursor*`, `.aider*`, `.windsurfrules`, `*.local.md` and friends are gitignored — they're local preference, not project state. `AGENTS.md` (this file) is the one tracked, AI-agent-facing reference; `ARCHITECTURE.md` and `CONTRIBUTING.md` serve that role for humans.
