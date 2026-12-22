@@ -11,6 +11,12 @@ name: Prepare Release
 on:
   push:
     branches: [dev]
+  # Nothing but a push to dev used to be able to run this, so a run that failed on
+  # something outside the repository -- a credential, a rate limit, a GitHub incident --
+  # could only be retried by pushing another commit. release.yml has had a dispatch for
+  # retrying a listing since 2.2.0 for the same reason. Takes no inputs: it reads dev and
+  # reconciles the prepare-release PR with it, so there is nothing to parameterise.
+  workflow_dispatch:
 
 concurrency:
   group: prepare-release-${{ github.ref }}
