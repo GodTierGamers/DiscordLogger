@@ -27,16 +27,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The versions input was declared and never read, so every dispatch ran the whole
+  # matrix whatever was asked for -- including the single-version runs dispatched to
+  # check one floor. The selection has to happen before the matrix exists: a matrix
+  # cannot be filtered in place, and `matrix` is not available in a job-level `if`
+  # (GitHub rejects the workflow outright, rather than failing at run time).
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pick
+        name: Pick the versions to sweep
+        env:
+          WANTED: ${{ github.event_name == 'workflow_dispatch' && inputs.versions || 'all' }}
+        run: |
+          python3 -I -c '
+          import json, os, sys
+          m = json.load(open(".github/acceptance-matrix.json"))
+          rows = [{k: v for k, v in r.items() if not k.startswith("_")}
+                  for r in m["include"]]
+          want = (os.environ.get("WANTED") or "all").strip() or "all"
+          if want != "all":
+              rows = [r for r in rows if r["mc"] == want]
+              if not rows:
+                  sys.exit("no matrix entry for %r" % want)
+          print("matrix=" + json.dumps({"include": rows}))
+          ' >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
   sweep:
+    needs: plan
     name: ${{ matrix.mc }}
-    # The versions input used to be declared and never read, so every dispatch ran the
-    # whole matrix whatever was asked for -- including the one-version runs people
-    # dispatch to check a single floor. A matrix cannot be filtered in place, so the
-    # selection happens here; an unpicked version reports as skipped rather than absent.
-    if: >-
-      github.event_name != 'workflow_dispatch'
-      || inputs.versions == 'all'
-      || inputs.versions == matrix.mc
     runs-on: ubuntu-latest
     # Boots several servers and, for 1.8, compiles Spigot from source.
     timeout-minutes: 150
@@ -44,32 +68,7 @@ jobs:
       # Every version reports independently. One failing floor should not hide the
       # results for the other three, which is the whole reason for testing a range.
       fail-fast: false
-      matrix:
-        include:
-          # Paper's oldest build is 1.8.8, so the floor comes from BuildTools.
-          - mc: "1.8"
-            server_java: "8"
-            source: buildtools
-          # 1.8.8 as well as 1.8.0: Paper publishes it, so no BuildTools, and its
-          # Bukkit is late enough to be past the int-to-double health migration that
-          # stops a dynamic proxy implementing Player on early 1.8 builds.
-          - mc: "1.8.8"
-            server_java: "8"
-            source: paper
-          - mc: "1.12.2"
-            server_java: "8"
-            source: paper
-          - mc: "1.16.5"
-            server_java: "16"
-            source: paper
-          - mc: "26.3"
-            server_java: "25"
-            source: paper
-          # The newest release the listings advertise. Same JDK floor as 26.3
-          # (Paper asks for 25 on both), so this costs a runner, not a new setup.
-          - mc: "26.4.1"
-            server_java: "25"
-            source: paper
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
 
     steps:
       - uses: actions/checkout@v7

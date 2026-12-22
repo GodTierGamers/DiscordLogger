@@ -1,0 +1,38 @@
+{
+  "_comment": "The acceptance matrix: one entry per Minecraft version swept. Read by acceptance.yml's plan job, which filters it by the versions input. Kept as data rather than inline YAML because a matrix cannot be filtered in place and `matrix` is not available in a job-level `if`.",
+  "include": [
+    {
+      "_why": "Paper's oldest build is 1.8.8, so the floor comes from BuildTools.",
+      "mc": "1.8",
+      "server_java": "8",
+      "source": "buildtools"
+    },
+    {
+      "_why": "1.8.8 as well as 1.8.0: Paper publishes it, so no BuildTools, and its Bukkit is late enough to be past the int-to-double health migration that stops a dynamic proxy implementing Player on early 1.8 builds.",
+      "mc": "1.8.8",
+      "server_java": "8",
+      "source": "paper"
+    },
+    {
+      "mc": "1.12.2",
+      "server_java": "8",
+      "source": "paper"
+    },
+    {
+      "mc": "1.16.5",
+      "server_java": "16",
+      "source": "paper"
+    },
+    {
+      "mc": "26.3",
+      "server_java": "25",
+      "source": "paper"
+    },
+    {
+      "_why": "The newest release the listings advertise. Same JDK floor as 26.3 (Paper asks for 25 on both), so this costs a runner, not a new setup.",
+      "mc": "26.4.1",
+      "server_java": "25",
+      "source": "paper"
+    }
+  ]
+}
