@@ -347,8 +347,9 @@ Modrinth PATs expire. `check-listing-credentials.yml` runs `publish-listings.py 
 | `dev` | default (local build) | whatever `pom.xml` says | Update checks skipped entirely. |
 
 ### Nightly builds (`nightly.yml`)
-Cron (15:00 UTC — arbitrary, adjust freely) + `workflow_dispatch`, building from `main`:
-- **Skips** if `main`'s HEAD matches the last nightly tag or the last stable tag — no identical rebuilds, which also naturally bounds how many nightlies exist (they're all kept forever, never pruned).
+Cron (15:00 UTC — arbitrary, adjust freely) + `workflow_dispatch`, **building from `dev`**:
+- **It builds from `dev` and must keep doing so.** Since `dev` came back, `main` only moves when a release is merged into it — so a nightly cut from `main` is a rebuild of the last stable release, which is the opposite of what a beta is for. Worse, the skip check below then makes *every* later run a no-op, silently: the workflow succeeds, publishes nothing, and nobody is told. That is not hypothetical — `nightly.yml` kept `ref: main` through the branch change, and BETA.3 built on 2026-12-22 from a `main` frozen since 2026-11-12, carrying none of 2.7.0's eight new events or its webhook fixes. Everything else in the workflow is branch-agnostic: the version computation walks back to the last stable *tag*, which is an ancestor of `dev` either way.
+- **Skips** if `dev`'s HEAD matches the last nightly tag or the last stable tag — no identical rebuilds, which also naturally bounds how many nightlies exist (they're all kept forever, never pruned).
 - Computes the **upcoming version** the same way release-please will (conventional commits since the last stable tag, honoring `Release-As:` footers the same way), so the beta's base version always matches the eventual stable release.
 - Numbers builds `v<version>-BETA.1`, `.2`, … — derived from existing tags each run, self-resets when the base version moves (e.g. a `feat:` lands and `1.2.3-BETA.9` jumps to `2.2.0-BETA.1`).
 - Version injected via `mvn versions:set` (CI-local, never committed); trailer stamped `SHIPPED WITH v<version>-BETA.<n> BUILT <DD-MM-YYYY>` — every version string in the built JAR matches what was built, while the repo never contains a beta version string.
