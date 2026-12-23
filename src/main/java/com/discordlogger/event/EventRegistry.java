@@ -16,9 +16,17 @@ public final class EventRegistry {
     /** Owned here because this is what starts and stops it. */
     private final ServerLag lag;
 
+    /**
+     * Owned here for the same reason, and not a Bukkit listener at all -- it hangs off
+     * LuckPerms' event bus, so it has to be unsubscribed rather than left to the
+     * server's own listener teardown.
+     */
+    private final PermissionChanges permissions;
+
     public EventRegistry(JavaPlugin plugin) {
         this.plugin = plugin;
         this.lag = new ServerLag(plugin);
+        this.permissions = new PermissionChanges(plugin);
     }
 
     public void registerAll() {
@@ -83,6 +91,11 @@ public final class EventRegistry {
         pm.registerEvents(new Op(plugin), plugin);
         pm.registerEvents(new Deop(plugin), plugin);
         pm.registerEvents(new Whitelist(plugin), plugin);
+
+        // Not a Bukkit event: rank and permission changes come off LuckPerms' own
+        // action log, which is the only place a web-editor change shows up at all.
+        // Absent LuckPerms this does nothing and Compat.unavailableFeatures says why.
+        permissions.subscribe();
     }
 
     public void fireServerStart() {
@@ -95,6 +108,7 @@ public final class EventRegistry {
     }
 
     public void fireServerStop() {
+        permissions.unsubscribe();
         // Shutdown disables every plugin in turn; none of that is worth posting.
         ServerPlugin.serverIsStopping();
         lag.stop();

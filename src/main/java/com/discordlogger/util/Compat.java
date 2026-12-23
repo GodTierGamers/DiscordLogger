@@ -59,6 +59,17 @@ public final class Compat {
             "org.bukkit.event.block.BlockExplodeEvent";
     public static final String BLOCK_EXPLODE_LISTENER =
             "com.discordlogger.listener.server.BlockExplosion";
+    /**
+     * LuckPerms' API entry point.
+     *
+     * <p>Not a version gate like the rest -- it is a plugin that may simply not be
+     * installed -- but it lands in exactly the same place: a log category that is
+     * switched on and cannot fire. Declared here rather than beside the listener so
+     * the gate string and the notice below cannot drift apart, which is the only way
+     * this breaks quietly.
+     */
+    public static final String LUCKPERMS_PROVIDER =
+            "net.luckperms.api.LuckPermsProvider";
     public static final String ACHIEVEMENT_EVENT =
             "org.bukkit.event.player.PlayerAchievementAwardedEvent";
     public static final String ACHIEVEMENT_LISTENER =
@@ -79,7 +90,10 @@ public final class Compat {
      * <p>Deliberately narrow. A gate is only a hole when nothing else covers the same
      * setting: advancements and achievements share one switch and between them span
      * 1.8 upward, so neither is ever reported, and the tab-completion gate has no
-     * setting to contradict. Today exactly one case survives that test.
+     * setting to contradict. Two cases survive that test today -- block explosions,
+     * which need 1.8.3, and permission logging, which needs LuckPerms. The second is
+     * a missing plugin rather than an old server, but it lands in the same place: a
+     * category switched on that cannot fire, with nothing else to explain it.
      */
     public static List<String> unavailableFeatures(JavaPlugin plugin) {
         final List<String> out = new ArrayList<>();
@@ -99,6 +113,13 @@ public final class Compat {
                 && !hasClass(ADVANCEMENT_EVENT) && !hasClass(ACHIEVEMENT_EVENT)) {
             out.add("Neither advancements nor achievements are available on this server, so "
                     + "log.player.advancement has nothing to report.");
+        }
+
+        if (plugin.getConfig().getBoolean("log.moderation.permission.enabled", true)
+                && !hasClass(LUCKPERMS_PROVIDER)) {
+            out.add("Permission logging needs LuckPerms, which is not installed here, so "
+                    + "log.moderation.permission has nothing to report. Bukkit op changes "
+                    + "are logged separately and are unaffected.");
         }
         return out;
     }

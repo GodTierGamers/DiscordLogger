@@ -286,7 +286,7 @@
     {
       "id": "moderation",
       "label": "Moderation",
-      "description": "Ban/unban/kick/op/deop/whitelist.",
+      "description": "Ban/unban/kick/op/deop/whitelist, plus LuckPerms rank and permission changes.",
       "items": [
         {
           "id": "ban",
@@ -332,6 +332,15 @@
           "defaultColor": "#FF0000",
           "default": true,
           "webhookKey": "moderation.deop"
+        },
+        {
+          "id": "permission",
+          "label": "Permission / Rank Change",
+          "configKey": "log.moderation.permission.enabled",
+          "colorKey": "moderation.permission",
+          "defaultColor": "#E67E22",
+          "default": true,
+          "webhookKey": "moderation.permission"
         },
         {
           "id": "whitelist_toggle",

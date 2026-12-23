@@ -495,9 +495,9 @@ Every event is a section with the same three keys, plus sub-options on a few:
 
 The events available:
 
-- `log.player.*` — `join`, `quit`, `chat`, `command`, `death`, `advancement`, `teleport`, `gamemode`
-- `log.server.*` — `command`, `start`, `stop`, `explosion`
-- `log.moderation.*` — `ban`, `unban`, `kick`, `op`, `deop`, `whitelist_toggle`, `whitelist_edit`
+- `log.player.*` — `join`, `quit`, `chat`, `command`, `death`, `advancement`, `teleport`, `gamemode`, `first_join`, `sign`, `book`, `bucket`, `item_frame`
+- `log.server.*` — `command`, `start`, `stop`, `explosion`, `fire`, `plugin`, `lag`
+- `log.moderation.*` — `ban`, `unban`, `kick`, `op`, `deop`, `permission`, `whitelist_toggle`, `whitelist_edit`
 
 **A minimal example** — log joins, don't log quits:
 
@@ -772,6 +772,27 @@ All moderation logs require the **action to succeed**:
 
 > This prevents false-positive logs if a non-op attempts a command that fails.
 
+#### `log.moderation.permission` — rank and permission changes
+
+**Needs [LuckPerms](https://luckperms.net).** With any other permission plugin, or
+none, this logs nothing and startup says so once; `op` and `deop` are separate and
+unaffected.
+
+It reads LuckPerms' own action log rather than watching commands, which is the whole
+point: **the web editor never runs a command on your server**, and neither does a
+change made through the API or on another server sharing the same database. A custom
+`log.custom` rule matching `lp user` sees none of those, and cannot name what actually
+changed — only what was typed.
+
+Each change posts one embed with who was changed, LuckPerms' own description of the
+change (`parent add mod`, `permission set essentials.fly true`), and **who changed it**.
+Group and track edits are logged too, labelled as such; only player changes carry a
+head.
+
+One thing to know before you point it at a busy channel: applying a large web-editor
+session is many separate changes, so it posts many separate embeds. If that is noise
+you don't want, give it its own `webhook` or turn it off.
+
 ---
 
 ## Colors (defaults recap)
@@ -780,7 +801,7 @@ The defaults shipped with v13. Each is set under its own event's `color` key:
 
 - **Player** — `join` `#57F287` • `quit` `#ED4245` • `chat` `#5865F2` • `command` `#FEE75C` • `death` `#ED4245` • `advancement` `#2ECC71` • `teleport` `#3498DB` • `gamemode` `#9B59B6` • `first_join` `#1ABC9C` • `sign` `#F1C40F` • `book` `#E67E22` • `bucket` `#3498DB` • `item_frame` `#E74C3C`
 - **Server** — `command` `#EB459E` • `start` `#43B581` • `stop` `#ED4245` • `explosion` `#E74C3C` • `fire` `#F39C12` • `plugin` `#95A5A6` • `lag` `#D35400`
-- **Moderation** — `ban`/`unban`/`kick`/`op`/`deop` `#FF0000` • `whitelist_toggle` `#1ABC9C` • `whitelist_edit` `#16A085`
+- **Moderation** — `ban`/`unban`/`kick`/`op`/`deop` `#FF0000` • `permission` `#E67E22` • `whitelist_toggle` `#1ABC9C` • `whitelist_edit` `#16A085`
 
 ---
 
@@ -1394,6 +1415,11 @@ log:
       color: "#FF0000" # red
       webhook: "" # Send just this event elsewhere. Empty = use webhook.url above
 
+    permission: # Logs LuckPerms rank and permission changes, web editor included
+      enabled: true
+      color: "#E67E22" # orange
+      webhook: "" # Send just this event elsewhere. Empty = use webhook.url above
+
     whitelist_toggle: # Logs when the whitelist is enabled/disabled
       enabled: true
       color: "#1ABC9C" # teal
@@ -1408,9 +1434,10 @@ log:
   # Your own events, built from any command on the server.
   #
   # This is how you log plugins DiscordLogger has never heard of -- Essentials homes,
-  # LuckPerms rank changes, shop purchases, anything with a command behind it. Each
-  # entry becomes a real event with its own colour and its own webhook, exactly like
-  # the built-in ones.
+  # shop purchases, land claims, anything with a command behind it. Each entry becomes
+  # a real event with its own colour and its own webhook, exactly like the built-in
+  # ones. Rank changes are not in that list any more: log.moderation.permission reads
+  # LuckPerms directly, so it sees the web editor too, which no command rule can.
   #
   # It watches the command being RUN, not the action succeeding. That is the honest
   # limit: for a ban, DiscordLogger checks afterwards that the ban list actually
@@ -1430,11 +1457,11 @@ log:
   #     color: "#5865F2" # blurple
   #     webhook: "" # Send just this event elsewhere. Empty = use webhook.url above
   #
-  #   rank_change:
+  #   warp_used:
   #     enabled: true
-  #     match: "lp user"            # Fires on /lp user <name> ...
-  #     title: "Rank Changed"
-  #     message: "{player} ran {command} on {arg2}: {arg3} {arg4}"
+  #     match: "warp"              # Fires on /warp <name>
+  #     title: "Warp Used"
+  #     message: "{player} warped to {arg1}"
   #     color: "#E67E22" # orange
   #     webhook: ""
   #
