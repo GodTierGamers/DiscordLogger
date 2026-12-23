@@ -1,5 +1,62 @@
 # Changelog
 
+## [2.7.0](https://github.com/GodTierGamers/DiscordLogger/compare/v2.6.0...v2.7.0) (2026-12-23)
+
+
+### ✨ Features
+
+* **generator:** connect to Discord to create the webhook ([#263](https://github.com/GodTierGamers/DiscordLogger/issues/263)) ([967b107](https://github.com/GodTierGamers/DiscordLogger/commit/967b1078f04fb9c720ea8ce053dbfed436b48db4))
+* **logging:** seven new events, and quieter defaults, on schema v13 ([#276](https://github.com/GodTierGamers/DiscordLogger/issues/276)) ([624da5b](https://github.com/GodTierGamers/DiscordLogger/commit/624da5bf527f08f8359541ffacf290bcb871b0a3))
+* **moderation:** log LuckPerms rank and permission changes ([#295](https://github.com/GodTierGamers/DiscordLogger/issues/295)) ([7e76335](https://github.com/GodTierGamers/DiscordLogger/commit/7e76335b5aac3799bac21d7f300bcef17fe7fee7))
+* support Minecraft 26.4 and 26.4.1 ([#289](https://github.com/GodTierGamers/DiscordLogger/issues/289)) ([9d8e8f7](https://github.com/GodTierGamers/DiscordLogger/commit/9d8e8f731bc3cc901ea301e44483818901fc8cff))
+
+
+### 🐛 Fixes
+
+* **config:** never replace config.yml once its backup has failed ([#279](https://github.com/GodTierGamers/DiscordLogger/issues/279)) ([8430011](https://github.com/GodTierGamers/DiscordLogger/commit/84300111607af36c40dcf5a75976daac3d4351c4))
+* **docs:** drop the unused Primer stylesheet that breaks non-UTF-8 builds ([#286](https://github.com/GodTierGamers/DiscordLogger/issues/286)) ([5ea047e](https://github.com/GodTierGamers/DiscordLogger/commit/5ea047e835d8339f7756081f2a631ed986953eac))
+* **docs:** update addressable to clear 14 advisories ([#299](https://github.com/GodTierGamers/DiscordLogger/issues/299)) ([922929a](https://github.com/GodTierGamers/DiscordLogger/commit/922929af190fc3ee171e797fa4c678424b771d47))
+* **embeds:** refresh player heads instead of letting Discord cache them forever ([#262](https://github.com/GodTierGamers/DiscordLogger/issues/262)) ([941c3c9](https://github.com/GodTierGamers/DiscordLogger/commit/941c3c909029acf5511d37f51553416771edacd6))
+* **generator:** hand the OAuth code back over a channel, not just the opener ([#265](https://github.com/GodTierGamers/DiscordLogger/issues/265)) ([17557e7](https://github.com/GodTierGamers/DiscordLogger/commit/17557e79425271fc8b9d8bdfea6526597a999462))
+* **generator:** spend the OAuth code once, not once per delivery route ([#266](https://github.com/GodTierGamers/DiscordLogger/issues/266)) ([a419625](https://github.com/GodTierGamers/DiscordLogger/commit/a419625942e2d9cdda1adbf98bd0b400e7c788ca))
+* **moderation:** log unbans where a punishment plugin owns bans ([#280](https://github.com/GodTierGamers/DiscordLogger/issues/280)) ([bb145f3](https://github.com/GodTierGamers/DiscordLogger/commit/bb145f3947de6bfb563a09b943606c821b822157))
+* **webhook:** accept only well-formed webhook URLs, redact malformed ones ([#273](https://github.com/GodTierGamers/DiscordLogger/issues/273)) ([3971ade](https://github.com/GodTierGamers/DiscordLogger/commit/3971ade7d9ad14dd708b469d456ce65eab0df402))
+* **webhook:** keep an event's route when its colour is blank ([#281](https://github.com/GodTierGamers/DiscordLogger/issues/281)) ([7dbb252](https://github.com/GodTierGamers/DiscordLogger/commit/7dbb2523456a5417f5c858f7084fc514254266f9))
+* **webhook:** retire destinations the config no longer routes to ([#259](https://github.com/GodTierGamers/DiscordLogger/issues/259)) ([4db21d1](https://github.com/GodTierGamers/DiscordLogger/commit/4db21d13de6503a035946e34ed11b66a45210a10))
+* **webhook:** stop sending to a webhook Discord has deleted ([#291](https://github.com/GodTierGamers/DiscordLogger/issues/291)) ([fe53433](https://github.com/GodTierGamers/DiscordLogger/commit/fe534338a00e2f6177620d5111281db663fc89df))
+
+
+### 📝 Docs
+
+* add a privacy policy and terms, and consent-gated analytics ([#268](https://github.com/GodTierGamers/DiscordLogger/issues/268)) ([ffaf52f](https://github.com/GodTierGamers/DiscordLogger/commit/ffaf52f5ec09615ca042758a20511d1eaf8ef2a1))
+* bring AGENTS.md back in step with what ships ([#272](https://github.com/GodTierGamers/DiscordLogger/issues/272)) ([3f357d7](https://github.com/GodTierGamers/DiscordLogger/commit/3f357d713ac84ccea2b77932997296c4c5f1b66a))
+* document commands and permissions on the site ([#271](https://github.com/GodTierGamers/DiscordLogger/issues/271)) ([a3b16b3](https://github.com/GodTierGamers/DiscordLogger/commit/a3b16b3c130217a1310a0bd4437088be6d68ea2d))
+* **generator:** move the webhook-URL explanation out of the intro ([#264](https://github.com/GodTierGamers/DiscordLogger/issues/264)) ([e835b88](https://github.com/GodTierGamers/DiscordLogger/commit/e835b883f9fa5ec4765c258ca0682e7b4d3aa6a7))
+* **privacy:** say how long Google keeps the analytics data ([#274](https://github.com/GodTierGamers/DiscordLogger/issues/274)) ([e01e66e](https://github.com/GodTierGamers/DiscordLogger/commit/e01e66e3a2fa5c825057e77563ba9ab95ad62f7c))
+* stop calling it a Paper plugin ([#270](https://github.com/GodTierGamers/DiscordLogger/issues/270)) ([8ea3603](https://github.com/GodTierGamers/DiscordLogger/commit/8ea3603f6c67102dc9d65e8ae3aa814afbc09628))
+
+
+### 🧰 Maintenance
+
+* bump actions/create-github-app-token from 2 to 3 ([#296](https://github.com/GodTierGamers/DiscordLogger/issues/296)) ([fa2d1b7](https://github.com/GodTierGamers/DiscordLogger/commit/fa2d1b733c127340f88d7e805f67f00ba3f7d3a5))
+* bump github-pages from 232 to 233 in /docs ([#278](https://github.com/GodTierGamers/DiscordLogger/issues/278)) ([c3f64c7](https://github.com/GodTierGamers/DiscordLogger/commit/c3f64c76e0c1eafc54f66730613a153efbdc2ac8))
+* bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.0 to 3.7.0 ([#297](https://github.com/GodTierGamers/DiscordLogger/issues/297)) ([457c297](https://github.com/GodTierGamers/DiscordLogger/commit/457c297589b02f6c609421d7bcbb62ef7219c018))
+* **generator:** lead with a branded Connect to Discord button, fold pasting into a dropdown ([#267](https://github.com/GodTierGamers/DiscordLogger/issues/267)) ([602f20f](https://github.com/GodTierGamers/DiscordLogger/commit/602f20f22588e00a0e8ada1623e9f0c35be5dc1d))
+* remove TODO.md ([#260](https://github.com/GodTierGamers/DiscordLogger/issues/260)) ([7692d2f](https://github.com/GodTierGamers/DiscordLogger/commit/7692d2f1c38cba8d9eecec9e0e9ad24c20dd4964))
+* **site:** switch on Google Analytics ([#269](https://github.com/GodTierGamers/DiscordLogger/issues/269)) ([2061089](https://github.com/GodTierGamers/DiscordLogger/commit/2061089ee2597343b3ac887682ef6599171f61d1))
+
+
+### ⚙️ CI/CD
+
+* bring back dev, and make merging it into main the release ([#284](https://github.com/GodTierGamers/DiscordLogger/issues/284)) ([0e44755](https://github.com/GodTierGamers/DiscordLogger/commit/0e44755bb0c20e6e07de4990952996a0820d5808))
+* build nightlies from dev, not the frozen main ([#298](https://github.com/GodTierGamers/DiscordLogger/issues/298)) ([3a99e03](https://github.com/GodTierGamers/DiscordLogger/commit/3a99e035d92e8a7f86df664ecc51d463187b8b84))
+* let release-please open its PR as a GitHub App ([#292](https://github.com/GodTierGamers/DiscordLogger/issues/292)) ([ae3087e](https://github.com/GodTierGamers/DiscordLogger/commit/ae3087ee267e49f2095e0d0dd2c21b802c51e35c))
+* let the prepare-release workflow be run on demand ([#293](https://github.com/GodTierGamers/DiscordLogger/issues/293)) ([d024d80](https://github.com/GodTierGamers/DiscordLogger/commit/d024d80e638a23ba628fb60b5a6c3b37f07681af))
+* refuse a release version that goes backwards ([#283](https://github.com/GodTierGamers/DiscordLogger/issues/283)) ([b91d837](https://github.com/GodTierGamers/DiscordLogger/commit/b91d837985d37c83807c16d362cee3366eac9829))
+* retry Maven Central's 429 under the name this Maven reads ([#290](https://github.com/GodTierGamers/DiscordLogger/issues/290)) ([ce406a0](https://github.com/GodTierGamers/DiscordLogger/commit/ce406a07b6e879a4700a5b75adf691bf97e9664d))
+* run the generator validator on everything it actually reads ([#282](https://github.com/GodTierGamers/DiscordLogger/issues/282)) ([2e9d3bd](https://github.com/GodTierGamers/DiscordLogger/commit/2e9d3bd49108411791708a8137b4926c20b2793b))
+* run the PR title lint on pull_request, not pull_request_target ([#287](https://github.com/GodTierGamers/DiscordLogger/issues/287)) ([7ad53bd](https://github.com/GodTierGamers/DiscordLogger/commit/7ad53bdea5f52baec1d560f601a78e165ae2f2ff))
+
 ## [2.6.0](https://github.com/GodTierGamers/DiscordLogger/compare/v2.5.0...v2.6.0) (2026-11-03)
 
 
